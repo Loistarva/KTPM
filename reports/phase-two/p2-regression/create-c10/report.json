@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 2,
+  "phase": "P2",
+  "case": {
+    "users": 50,
+    "requests": 1000,
+    "warmup": 200,
+    "repeats": 3,
+    "seed": 42,
+    "profile": "full",
+    "id": "create",
+    "kind": "create",
+    "auctions": 1,
+    "concurrency": 10,
+    "repeat": 1
+  },
+  "caseHash": "47290adbcb32b0cfcab2949c26896d6d885bd884761cd1f7ba59ce1da2127505",
+  "harnessHash": "da97669a9266c3f9c3313cf3c8d009a75c5bfc21d4da33eee5f4befd183b9f62",
+  "experiment": {},
+  "recordedAtUtc": "2026-11-27T14:34:11.267563+00:00",
+  "freshDatabaseRequired": true,
+  "setupSeconds": 1.1408558000111952,
+  "fixture": {
+    "users": 50,
+    "auctions": 1,
+    "historyRows": 0
+  },
+  "resourceMetrics": {
+    "available": false,
+    "reason": "No server/database PIDs supplied",
+    "cpuMsPerSuccessfulRequest": null
+  },
+  "metrics": {
+    "requests": 1000,
+    "elapsedSeconds": 1.1877540000132285,
+    "totalRps": 841.9251797837453,
+    "successfulRps": 841.9251797837453,
+    "successfulRequests": 1000,
+    "latencyAll": {
+      "averageMs": 11.637366399052553,
+      "p95Ms": 17.19089999096468,
+      "p99Ms": 24.223199987318367
+    },
+    "latencySuccessful": {
+      "averageMs": 11.637366399052553,
+      "p95Ms": 17.19089999096468,
+      "p99Ms": 24.223199987318367
+    },
+    "businessConflictRate": 0.0,
+    "unexpectedErrorRate": 0.0,
+    "authFailureRate": 0.0,
+    "statuses": {
+      "201": 1000
+    },
+    "operations": {
+      "create": {
+        "requests": 1000,
+        "statuses": {
+          "201": 1000
+        },
+        "successfulRps": 841.9251797837453,
+        "unexpectedErrorRate": 0.0,
+        "latencyAll": {
+          "averageMs": 11.637366399052553,
+          "p95Ms": 17.19089999096468,
+          "p99Ms": 24.223199987318367
+        },
+        "latencySuccessful": {
+          "averageMs": 11.637366399052553,
+          "p95Ms": 17.19089999096468,
+          "p99Ms": 24.223199987318367
+        }
+      }
+    }
+  },
+  "stages": [
+    {
+      "concurrency": 10,
+      "metrics": {
+        "requests": 1000,
+        "elapsedSeconds": 1.1877540000132285,
+        "totalRps": 841.9251797837453,
+        "successfulRps": 841.9251797837453,
+        "successfulRequests": 1000,
+        "latencyAll": {
+          "averageMs": 11.637366399052553,
+          "p95Ms": 17.19089999096468,
+          "p99Ms": 24.223199987318367
+        },
+        "latencySuccessful": {
+          "averageMs": 11.637366399052553,
+          "p95Ms": 17.19089999096468,
+          "p99Ms": 24.223199987318367
+        },
+        "businessConflictRate": 0.0,
+        "unexpectedErrorRate": 0.0,
+        "authFailureRate": 0.0,
+        "statuses": {
+          "201": 1000
+        },
+        "operations": {
+          "create": {
+            "requests": 1000,
+            "statuses": {
+              "201": 1000
+            },
+            "successfulRps": 841.9251797837453,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 11.637366399052553,
+              "p95Ms": 17.19089999096468,
+              "p99Ms": 24.223199987318367
+            },
+            "latencySuccessful": {
+              "averageMs": 11.637366399052553,
+              "p95Ms": 17.19089999096468,
+              "p99Ms": 24.223199987318367
+            }
+          }
+        }
+      }
+    }
+  ],
+  "correctness": {
+    "status": "passed",
+    "issues": [],
+    "auctionsChecked": 1,
+    "expectedTotal": 1201,
+    "actualTotal": 1201,
+    "note": "Timeout writes can commit without a received acknowledgment; those trials are indeterminate."
+  },
+  "timeline": [
+    {
+      "stage": 0,
+      "concurrency": 10,
+      "startSeconds": 0,
+      "metrics": {
+        "requests": 1000,
+        "elapsedSeconds": 1.1877540000132285,
+        "totalRps": 841.9251797837453,
+        "successfulRps": 841.9251797837453,
+        "successfulRequests": 1000,
+        "latencyAll": {
+          "averageMs": 11.637366399052553,
+          "p95Ms": 17.19089999096468,
+          "p99Ms": 24.223199987318367
+        },
+        "latencySuccessful": {
+          "averageMs": 11.637366399052553,
+          "p95Ms": 17.19089999096468,
+          "p99Ms": 24.223199987318367
+        },
+        "businessConflictRate": 0.0,
+        "unexpectedErrorRate": 0.0,
+        "authFailureRate": 0.0,
+        "statuses": {
+          "201": 1000
+        },
+        "operations": {
+          "create": {
+            "requests": 1000,
+            "statuses": {
+              "201": 1000
+            },
+            "successfulRps": 841.9251797837453,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 11.637366399052553,
+              "p95Ms": 17.19089999096468,
+              "p99Ms": 24.223199987318367
+            },
+            "latencySuccessful": {
+              "averageMs": 11.637366399052553,
+              "p95Ms": 17.19089999096468,
+              "p99Ms": 24.223199987318367
+            }
+          }
+        }
+      }
+    }
+  ]
+}

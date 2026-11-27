@@ -1,7 +1,12 @@
 package com.ktpm.common;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.time.Instant;
+import java.util.Set;
 import org.slf4j.*;
 import org.springframework.dao.*;
 import org.springframework.http.*;
@@ -9,10 +14,15 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.HandlerMapping;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
   private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
+  private static final ObjectMapper JSON =
+      new ObjectMapper()
+          .findAndRegisterModules()
+          .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
   public record ErrorBody(
       Instant timestamp, int status, String error, String message, String path) {}
@@ -88,18 +98,45 @@ public class ApiExceptionHandler {
   }
 
   @ExceptionHandler(Exception.class)
-  ResponseEntity<ErrorBody> unexpected(Exception e, HttpServletRequest r) {
+  ResponseEntity<ErrorBody> unexpected(Exception e, HttpServletRequest r, HttpServletResponse s)
+      throws IOException {
     if (e instanceof org.springframework.web.ErrorResponse frameworkError) {
       HttpStatus status = HttpStatus.resolve(frameworkError.getStatusCode().value());
       if (status != null
           && (status.is4xxClientError() || status == HttpStatus.SERVICE_UNAVAILABLE)) {
+        ErrorBody errorBody = body(status, frameworkError.getBody().getDetail(), r.getRequestURI());
+        if (isEventStreamRequest(r) && !s.isCommitted()) {
+          writeEventStreamError(status, errorBody, s);
+          return null;
+        }
         var response = ResponseEntity.status(status);
         if (status == HttpStatus.SERVICE_UNAVAILABLE) response.header("Retry-After", "1");
-        return response.body(body(status, frameworkError.getBody().getDetail(), r.getRequestURI()));
+        return response.body(errorBody);
       }
     }
     log.error("Unexpected error at {}", r.getRequestURI(), e);
-    return ResponseEntity.internalServerError()
-        .body(body(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected server error", r.getRequestURI()));
+    ErrorBody errorBody =
+        body(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected server error", r.getRequestURI());
+    if (isEventStreamRequest(r) && !s.isCommitted()) {
+      writeEventStreamError(HttpStatus.INTERNAL_SERVER_ERROR, errorBody, s);
+      return null;
+    }
+    return ResponseEntity.internalServerError().body(errorBody);
+  }
+
+  private static boolean isEventStreamRequest(HttpServletRequest r) {
+    String accept = r.getHeader(HttpHeaders.ACCEPT);
+    if (accept != null && accept.contains(MediaType.TEXT_EVENT_STREAM_VALUE)) return true;
+    Object producible = r.getAttribute(HandlerMapping.PRODUCIBLE_MEDIA_TYPES_ATTRIBUTE);
+    return producible instanceof Set<?> types && types.contains(MediaType.TEXT_EVENT_STREAM);
+  }
+
+  private static void writeEventStreamError(
+      HttpStatus status, ErrorBody errorBody, HttpServletResponse s) throws IOException {
+    s.setStatus(status.value());
+    if (status == HttpStatus.SERVICE_UNAVAILABLE) s.setHeader("Retry-After", "1");
+    s.setContentType(MediaType.APPLICATION_JSON_VALUE);
+    JSON.writeValue(s.getOutputStream(), errorBody);
+    s.flushBuffer();
   }
 }

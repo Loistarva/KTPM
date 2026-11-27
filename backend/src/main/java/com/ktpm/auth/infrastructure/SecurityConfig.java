@@ -55,7 +55,8 @@ public class SecurityConfig {
                         "/v3/api-docs/**",
                         "/actuator/health")
                     .permitAll()
-                    .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ASYNC)
+                    .dispatcherTypeMatchers(
+                        jakarta.servlet.DispatcherType.ASYNC, jakarta.servlet.DispatcherType.ERROR)
                     .permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/events")
                     .permitAll()

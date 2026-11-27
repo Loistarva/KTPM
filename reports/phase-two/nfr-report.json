@@ -1,0 +1,231 @@
+{
+  "recordedAtUtc": "2026-11-27T14:05:33.329668+00:00",
+  "backend": "http://127.0.0.1:8080",
+  "nginx": "http://127.0.0.1:5173",
+  "selectedCases": [
+    "actuator",
+    "admission",
+    "sse",
+    "nginx"
+  ],
+  "overallPassed": true,
+  "results": [
+    {
+      "case": "actuator",
+      "passed": true,
+      "checks": [
+        {
+          "name": "anonymous_health_public",
+          "passed": true,
+          "detail": "status=200 (expected 200), latencyMs=7.5"
+        },
+        {
+          "name": "anonymous_prometheus_denied",
+          "passed": true,
+          "detail": "status=401 (expected 401/403), latencyMs=14.27"
+        },
+        {
+          "name": "anonymous_metrics_denied",
+          "passed": true,
+          "detail": "status=401 (expected 401/403), latencyMs=31.8"
+        },
+        {
+          "name": "user_prometheus_denied",
+          "passed": true,
+          "detail": "status=403 (expected 401/403), latencyMs=11.05"
+        },
+        {
+          "name": "user_metrics_denied",
+          "passed": true,
+          "detail": "status=403 (expected 401/403), latencyMs=10.47"
+        },
+        {
+          "name": "admin_login",
+          "passed": true,
+          "detail": "status=200"
+        },
+        {
+          "name": "admin_prometheus_ok",
+          "passed": true,
+          "detail": "status=200, bytes=138263, latencyMs=43.71"
+        },
+        {
+          "name": "admin_metrics_ok",
+          "passed": true,
+          "detail": "status=200, metricCount=103, latencyMs=15.3"
+        }
+      ],
+      "metrics": {
+        "checksPassed": 8,
+        "checksTotal": 8
+      },
+      "errors": []
+    },
+    {
+      "case": "admission",
+      "passed": true,
+      "checks": [
+        {
+          "name": "no_500_or_connection_errors",
+          "passed": true,
+          "detail": "unexpected5xx=0, connErrors=0"
+        },
+        {
+          "name": "admission_accepted_and_rejected",
+          "passed": true,
+          "detail": "accepted200=54, rejected503=96 of 150"
+        },
+        {
+          "name": "rejected_have_retry_after_1",
+          "passed": true,
+          "detail": "retryAfter1=96/96"
+        },
+        {
+          "name": "reject_latency_low",
+          "passed": true,
+          "detail": "rejectP95Ms=121.88 <= 500.0"
+        },
+        {
+          "name": "capacity_recovered_after_burst",
+          "passed": true,
+          "detail": "recovery GET /api/auctions?size=1 status=200, latencyMs=25.42"
+        }
+      ],
+      "metrics": {
+        "totalRequests": 150,
+        "statuses": {
+          "200": 54,
+          "503": 96
+        },
+        "accepted200": 54,
+        "rejected503": 96,
+        "retryAfterValidCount": 96,
+        "rejectLatency": {
+          "averageMs": 87.87059895439597,
+          "p95Ms": 121.88339995918795,
+          "p99Ms": 124.71579998964444
+        },
+        "acceptLatency": {
+          "averageMs": 479.78577777501886,
+          "p95Ms": 1155.7689000037499,
+          "p99Ms": 1168.0189999751747
+        },
+        "recoveryStatus": 200
+      },
+      "errors": []
+    },
+    {
+      "case": "sse",
+      "passed": true,
+      "checks": [
+        {
+          "name": "sse_max_clients_opened",
+          "passed": true,
+          "detail": "opened200=200/200"
+        },
+        {
+          "name": "sse_overflow_rejected_503",
+          "passed": true,
+          "detail": "overflowStatus=503 (expected 503), retryAfter='1'"
+        },
+        {
+          "name": "sse_e2e_outbox_delivery",
+          "passed": true,
+          "detail": "delivered=5/5, ackToSse={'averageMs': 235.43421998620033, 'p95Ms': 251.67039997177199, 'p99Ms': 251.67039997177199}"
+        }
+      ],
+      "metrics": {
+        "maxClients": 200,
+        "opened200": 200,
+        "overflowStatus": 503,
+        "bidCount": 5,
+        "deliveredEvents": 5,
+        "ackToSseLatencyMs": {
+          "averageMs": 235.43421998620033,
+          "p95Ms": 251.67039997177199,
+          "p99Ms": 251.67039997177199,
+          "maxMs": 251.67039997177199
+        },
+        "sendToSseLatencyMs": {
+          "averageMs": 265.79593998612836,
+          "p95Ms": 309.03869995381683,
+          "p99Ms": 309.03869995381683,
+          "maxMs": 309.03869995381683
+        },
+        "bids": [
+          {
+            "bid": 1,
+            "status": 201,
+            "bidLatencyMs": 57.23
+          },
+          {
+            "bid": 2,
+            "status": 201,
+            "bidLatencyMs": 35.18
+          },
+          {
+            "bid": 3,
+            "status": 201,
+            "bidLatencyMs": 19.99
+          },
+          {
+            "bid": 4,
+            "status": 201,
+            "bidLatencyMs": 20.39
+          },
+          {
+            "bid": 5,
+            "status": 201,
+            "bidLatencyMs": 18.35
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "case": "nginx",
+      "passed": true,
+      "checks": [
+        {
+          "name": "nginx_sse_limit_conn",
+          "passed": true,
+          "detail": "200=5 (expected 5), 503=2 (expected 2), all={503: 2, 200: 5}"
+        },
+        {
+          "name": "nginx_bid_rate_limit_429",
+          "passed": true,
+          "detail": "200=21, 429=14, unexpected=0, all={200: 21, 429: 14}"
+        },
+        {
+          "name": "nginx_login_rate_limit_429",
+          "passed": true,
+          "detail": "200=11, 429=4, unexpected=0, all={200: 11, 429: 4}"
+        }
+      ],
+      "metrics": {
+        "sse": {
+          "total": 7,
+          "statuses": {
+            "200": 5,
+            "503": 2
+          }
+        },
+        "bidBurst": {
+          "total": 35,
+          "statuses": {
+            "200": 21,
+            "429": 14
+          }
+        },
+        "loginBurst": {
+          "total": 15,
+          "statuses": {
+            "200": 11,
+            "429": 4
+          }
+        }
+      },
+      "errors": []
+    }
+  ]
+}

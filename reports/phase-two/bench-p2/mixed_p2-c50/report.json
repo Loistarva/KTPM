@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 2,
+  "phase": "LOCAL",
+  "case": {
+    "users": 100,
+    "requests": 1000,
+    "warmup": 200,
+    "repeats": 3,
+    "seed": 42,
+    "profile": "full",
+    "id": "mixed_p2",
+    "kind": "mixed",
+    "auctions": 500,
+    "historyRows": 500,
+    "concurrency": 50,
+    "repeat": 1
+  },
+  "caseHash": "663c7be0ae64405aa0768c0302cbc2e23450d6ffbb353b2cd987fb376aaa0b8d",
+  "harnessHash": "da97669a9266c3f9c3313cf3c8d009a75c5bfc21d4da33eee5f4befd183b9f62",
+  "experiment": {},
+  "recordedAtUtc": "2026-11-27T13:54:29.254145+00:00",
+  "freshDatabaseRequired": true,
+  "setupSeconds": 10.704925199970603,
+  "fixture": {
+    "users": 100,
+    "auctions": 500,
+    "historyRows": 500
+  },
+  "resourceMetrics": {
+    "available": false,
+    "reason": "No server/database PIDs supplied",
+    "cpuMsPerSuccessfulRequest": null
+  },
+  "metrics": {
+    "requests": 1000,
+    "elapsedSeconds": 0.7865246000001207,
+    "totalRps": 1271.4160497965945,
+    "successfulRps": 1256.1590571990353,
+    "successfulRequests": 988,
+    "latencyAll": {
+      "averageMs": 38.00036399939563,
+      "p95Ms": 59.749500011093915,
+      "p99Ms": 70.04129997221753
+    },
+    "latencySuccessful": {
+      "averageMs": 37.78946639618578,
+      "p95Ms": 59.73939999239519,
+      "p99Ms": 70.18069998594001
+    },
+    "businessConflictRate": 0.012,
+    "unexpectedErrorRate": 0.0,
+    "authFailureRate": 0.0,
+    "statuses": {
+      "200": 685,
+      "201": 303,
+      "409": 12
+    },
+    "operations": {
+      "bid": {
+        "requests": 228,
+        "statuses": {
+          "201": 216,
+          "409": 12
+        },
+        "successfulRps": 274.6258667560644,
+        "unexpectedErrorRate": 0.0,
+        "latencyAll": {
+          "averageMs": 44.14080876960182,
+          "p95Ms": 63.27809998765588,
+          "p99Ms": 70.18069998594001
+        },
+        "latencySuccessful": {
+          "averageMs": 43.51728333104229,
+          "p95Ms": 63.09429998509586,
+          "p99Ms": 70.18069998594001
+        }
+      },
+      "create": {
+        "requests": 87,
+        "statuses": {
+          "201": 87
+        },
+        "successfulRps": 110.61319633230372,
+        "unexpectedErrorRate": 0.0,
+        "latencyAll": {
+          "averageMs": 42.340140227073185,
+          "p95Ms": 62.949699989985675,
+          "p99Ms": 75.20270004170015
+        },
+        "latencySuccessful": {
+          "averageMs": 42.340140227073185,
+          "p95Ms": 62.949699989985675,
+          "p99Ms": 75.20270004170015
+        }
+      },
+      "detail": {
+        "requests": 200,
+        "statuses": {
+          "200": 200
+        },
+        "successfulRps": 254.2832099593189,
+        "unexpectedErrorRate": 0.0,
+        "latencyAll": {
+          "averageMs": 33.02796650037635,
+          "p95Ms": 50.35340000176802,
+          "p99Ms": 67.41610000608489
+        },
+        "latencySuccessful": {
+          "averageMs": 33.02796650037635,
+          "p95Ms": 50.35340000176802,
+          "p99Ms": 67.41610000608489
+        }
+      },
+      "history": {
+        "requests": 114,
+        "statuses": {
+          "200": 114
+        },
+        "successfulRps": 144.94142967681177,
+        "unexpectedErrorRate": 0.0,
+        "latencyAll": {
+          "averageMs": 34.03873771904935,
+          "p95Ms": 52.06630000611767,
+          "p99Ms": 57.723999954760075
+        },
+        "latencySuccessful": {
+          "averageMs": 34.03873771904935,
+          "p95Ms": 52.06630000611767,
+          "p99Ms": 57.723999954760075
+        }
+      },
+      "list": {
+        "requests": 267,
+        "statuses": {
+          "200": 267
+        },
+        "successfulRps": 339.46808529569074,
+        "unexpectedErrorRate": 0.0,
+        "latencyAll": {
+          "averageMs": 38.03717640419543,
+          "p95Ms": 62.10009998176247,
+          "p99Ms": 75.98130003316328
+        },
+        "latencySuccessful": {
+          "averageMs": 38.03717640419543,
+          "p95Ms": 62.10009998176247,
+          "p99Ms": 75.98130003316328
+        }
+      },
+      "my_auctions": {
+        "requests": 51,
+        "statuses": {
+          "200": 51
+        },
+        "successfulRps": 64.84221853962632,
+        "unexpectedErrorRate": 0.0,
+        "latencyAll": {
+          "averageMs": 37.871880397456245,
+          "p95Ms": 65.70839998312294,
+          "p99Ms": 72.12349999463186
+        },
+        "latencySuccessful": {
+          "averageMs": 37.871880397456245,
+          "p95Ms": 65.70839998312294,
+          "p99Ms": 72.12349999463186
+        }
+      },
+      "my_bids": {
+        "requests": 53,
+        "statuses": {
+          "200": 53
+        },
+        "successfulRps": 67.3850506392195,
+        "unexpectedErrorRate": 0.0,
+        "latencyAll": {
+          "averageMs": 31.68426414969254,
+          "p95Ms": 49.23710000002757,
+          "p99Ms": 53.591799980495125
+        },
+        "latencySuccessful": {
+          "averageMs": 31.68426414969254,
+          "p95Ms": 49.23710000002757,
+          "p99Ms": 53.591799980495125
+        }
+      }
+    }
+  },
+  "stages": [
+    {
+      "concurrency": 50,
+      "metrics": {
+        "requests": 1000,
+        "elapsedSeconds": 0.7865246000001207,
+        "totalRps": 1271.4160497965945,
+        "successfulRps": 1256.1590571990353,
+        "successfulRequests": 988,
+        "latencyAll": {
+          "averageMs": 38.00036399939563,
+          "p95Ms": 59.749500011093915,
+          "p99Ms": 70.04129997221753
+        },
+        "latencySuccessful": {
+          "averageMs": 37.78946639618578,
+          "p95Ms": 59.73939999239519,
+          "p99Ms": 70.18069998594001
+        },
+        "businessConflictRate": 0.012,
+        "unexpectedErrorRate": 0.0,
+        "authFailureRate": 0.0,
+        "statuses": {
+          "200": 685,
+          "201": 303,
+          "409": 12
+        },
+        "operations": {
+          "bid": {
+            "requests": 228,
+            "statuses": {
+              "201": 216,
+              "409": 12
+            },
+            "successfulRps": 274.6258667560644,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 44.14080876960182,
+              "p95Ms": 63.27809998765588,
+              "p99Ms": 70.18069998594001
+            },
+            "latencySuccessful": {
+              "averageMs": 43.51728333104229,
+              "p95Ms": 63.09429998509586,
+              "p99Ms": 70.18069998594001
+            }
+          },
+          "create": {
+            "requests": 87,
+            "statuses": {
+              "201": 87
+            },
+            "successfulRps": 110.61319633230372,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 42.340140227073185,
+              "p95Ms": 62.949699989985675,
+              "p99Ms": 75.20270004170015
+            },
+            "latencySuccessful": {
+              "averageMs": 42.340140227073185,
+              "p95Ms": 62.949699989985675,
+              "p99Ms": 75.20270004170015
+            }
+          },
+          "detail": {
+            "requests": 200,
+            "statuses": {
+              "200": 200
+            },
+            "successfulRps": 254.2832099593189,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 33.02796650037635,
+              "p95Ms": 50.35340000176802,
+              "p99Ms": 67.41610000608489
+            },
+            "latencySuccessful": {
+              "averageMs": 33.02796650037635,
+              "p95Ms": 50.35340000176802,
+              "p99Ms": 67.41610000608489
+            }
+          },
+          "history": {
+            "requests": 114,
+            "statuses": {
+              "200": 114
+            },
+            "successfulRps": 144.94142967681177,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 34.03873771904935,
+              "p95Ms": 52.06630000611767,
+              "p99Ms": 57.723999954760075
+            },
+            "latencySuccessful": {
+              "averageMs": 34.03873771904935,
+              "p95Ms": 52.06630000611767,
+              "p99Ms": 57.723999954760075
+            }
+          },
+          "list": {
+            "requests": 267,
+            "statuses": {
+              "200": 267
+            },
+            "successfulRps": 339.46808529569074,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 38.03717640419543,
+              "p95Ms": 62.10009998176247,
+              "p99Ms": 75.98130003316328
+            },
+            "latencySuccessful": {
+              "averageMs": 38.03717640419543,
+              "p95Ms": 62.10009998176247,
+              "p99Ms": 75.98130003316328
+            }
+          },
+          "my_auctions": {
+            "requests": 51,
+            "statuses": {
+              "200": 51
+            },
+            "successfulRps": 64.84221853962632,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 37.871880397456245,
+              "p95Ms": 65.70839998312294,
+              "p99Ms": 72.12349999463186
+            },
+            "latencySuccessful": {
+              "averageMs": 37.871880397456245,
+              "p95Ms": 65.70839998312294,
+              "p99Ms": 72.12349999463186
+            }
+          },
+          "my_bids": {
+            "requests": 53,
+            "statuses": {
+              "200": 53
+            },
+            "successfulRps": 67.3850506392195,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 31.68426414969254,
+              "p95Ms": 49.23710000002757,
+              "p99Ms": 53.591799980495125
+            },
+            "latencySuccessful": {
+              "averageMs": 31.68426414969254,
+              "p95Ms": 49.23710000002757,
+              "p99Ms": 53.591799980495125
+            }
+          }
+        }
+      }
+    }
+  ],
+  "correctness": {
+    "status": "passed",
+    "issues": [],
+    "auctionsChecked": 16,
+    "expectedTotal": 601,
+    "actualTotal": 601,
+    "note": "Timeout writes can commit without a received acknowledgment; those trials are indeterminate."
+  },
+  "timeline": [
+    {
+      "stage": 0,
+      "concurrency": 50,
+      "startSeconds": 0,
+      "metrics": {
+        "requests": 1000,
+        "elapsedSeconds": 0.7865246000001207,
+        "totalRps": 1271.4160497965945,
+        "successfulRps": 1256.1590571990353,
+        "successfulRequests": 988,
+        "latencyAll": {
+          "averageMs": 38.00036399939563,
+          "p95Ms": 59.749500011093915,
+          "p99Ms": 70.04129997221753
+        },
+        "latencySuccessful": {
+          "averageMs": 37.78946639618578,
+          "p95Ms": 59.73939999239519,
+          "p99Ms": 70.18069998594001
+        },
+        "businessConflictRate": 0.012,
+        "unexpectedErrorRate": 0.0,
+        "authFailureRate": 0.0,
+        "statuses": {
+          "200": 685,
+          "201": 303,
+          "409": 12
+        },
+        "operations": {
+          "bid": {
+            "requests": 228,
+            "statuses": {
+              "201": 216,
+              "409": 12
+            },
+            "successfulRps": 274.6258667560644,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 44.14080876960182,
+              "p95Ms": 63.27809998765588,
+              "p99Ms": 70.18069998594001
+            },
+            "latencySuccessful": {
+              "averageMs": 43.51728333104229,
+              "p95Ms": 63.09429998509586,
+              "p99Ms": 70.18069998594001
+            }
+          },
+          "create": {
+            "requests": 87,
+            "statuses": {
+              "201": 87
+            },
+            "successfulRps": 110.61319633230372,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 42.340140227073185,
+              "p95Ms": 62.949699989985675,
+              "p99Ms": 75.20270004170015
+            },
+            "latencySuccessful": {
+              "averageMs": 42.340140227073185,
+              "p95Ms": 62.949699989985675,
+              "p99Ms": 75.20270004170015
+            }
+          },
+          "detail": {
+            "requests": 200,
+            "statuses": {
+              "200": 200
+            },
+            "successfulRps": 254.2832099593189,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 33.02796650037635,
+              "p95Ms": 50.35340000176802,
+              "p99Ms": 67.41610000608489
+            },
+            "latencySuccessful": {
+              "averageMs": 33.02796650037635,
+              "p95Ms": 50.35340000176802,
+              "p99Ms": 67.41610000608489
+            }
+          },
+          "history": {
+            "requests": 114,
+            "statuses": {
+              "200": 114
+            },
+            "successfulRps": 144.94142967681177,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 34.03873771904935,
+              "p95Ms": 52.06630000611767,
+              "p99Ms": 57.723999954760075
+            },
+            "latencySuccessful": {
+              "averageMs": 34.03873771904935,
+              "p95Ms": 52.06630000611767,
+              "p99Ms": 57.723999954760075
+            }
+          },
+          "list": {
+            "requests": 267,
+            "statuses": {
+              "200": 267
+            },
+            "successfulRps": 339.46808529569074,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 38.03717640419543,
+              "p95Ms": 62.10009998176247,
+              "p99Ms": 75.98130003316328
+            },
+            "latencySuccessful": {
+              "averageMs": 38.03717640419543,
+              "p95Ms": 62.10009998176247,
+              "p99Ms": 75.98130003316328
+            }
+          },
+          "my_auctions": {
+            "requests": 51,
+            "statuses": {
+              "200": 51
+            },
+            "successfulRps": 64.84221853962632,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 37.871880397456245,
+              "p95Ms": 65.70839998312294,
+              "p99Ms": 72.12349999463186
+            },
+            "latencySuccessful": {
+              "averageMs": 37.871880397456245,
+              "p95Ms": 65.70839998312294,
+              "p99Ms": 72.12349999463186
+            }
+          },
+          "my_bids": {
+            "requests": 53,
+            "statuses": {
+              "200": 53
+            },
+            "successfulRps": 67.3850506392195,
+            "unexpectedErrorRate": 0.0,
+            "latencyAll": {
+              "averageMs": 31.68426414969254,
+              "p95Ms": 49.23710000002757,
+              "p99Ms": 53.591799980495125
+            },
+            "latencySuccessful": {
+              "averageMs": 31.68426414969254,
+              "p95Ms": 49.23710000002757,
+              "p99Ms": 53.591799980495125
+            }
+          }
+        }
+      }
+    }
+  ]
+}

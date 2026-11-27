@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "seed": 42,
+  "profiles": {
+    "smoke": {"users": 10, "requests": 24, "warmup": 4, "concurrencies": [3, 6], "repeats": 1},
+    "full": {"users": 50, "requests": 1000, "warmup": 200, "concurrencies": [25, 50], "repeats": 3}
+  },
+  "scenarios": [
+    {
+      "id": "bid_hot_extreme",
+      "kind": "bid",
+      "auctions": {"smoke": 1, "full": 1},
+      "users": {"smoke": 10, "full": 100},
+      "concurrencies": {"smoke": [3, 6], "full": [50, 100]}
+    },
+    {
+      "id": "search_trigram_heavy",
+      "kind": "search",
+      "auctions": {"smoke": 40, "full": 2000},
+      "users": {"smoke": 6, "full": 50},
+      "concurrencies": {"smoke": [3, 6], "full": [25, 50]}
+    },
+    {
+      "id": "mixed_p2",
+      "kind": "mixed",
+      "auctions": {"smoke": 16, "full": 500},
+      "historyRows": {"smoke": 24, "full": 500},
+      "users": {"smoke": 10, "full": 100},
+      "concurrencies": {"smoke": [3, 6], "full": [50, 100]}
+    }
+  ]
+}
