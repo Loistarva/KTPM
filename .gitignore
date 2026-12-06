@@ -19,3 +19,27 @@ ktpm-backup-*.sql
 .DS_Store
 Thumbs.db
 
+# Local IDE settings, scratch work and LaTeX intermediates.
+/.idea/
+/tmp/
+/output/pdf/*.aux
+/output/pdf/*.out
+/output/pdf/*.toc
+/output/pdf/*.synctex.gz
+
+# KG runtime state and intermediate analysis are local to each machine.
+/.ua/.trash*/
+/.ua/intermediate/
+/.ua/launchers/
+/.ua/**/*.url
+/.ua/**/*.pid
+/.ua/**/dashboard*.png
+/.ua/**/ui-validation.json
+/.ua/start-dashboard.ps1
+
+# The embedded dashboard assets are required by the portable KG launchers.
+!/.ua/viewer/dist/
+!/.ua/viewer/dist/**
+!/.ua/viewer/bin/dist/
+!/.ua/viewer/bin/dist/**
+

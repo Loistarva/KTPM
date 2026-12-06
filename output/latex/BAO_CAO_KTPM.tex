@@ -1,0 +1,866 @@
+% !TeX program = xelatex
+% UTF-8. Biên dịch bằng XeLaTeX hoặc Tectonic; không dùng pdfLaTeX.
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.85]}{\setmonofont{lmmono10-regular.otf}[Scale=0.85]}
+\usepackage[left=25mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{setspace,titlesec,tocloft,fancyhdr}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem,float,caption,xurl,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Báo cáo cải tiến hệ thống đấu giá trực tuyến KTPM},
+  pdfauthor={Nhóm hệ thống KTPM},pdfsubject={Ý tưởng, Pha 1, Pha 2 và đo đạc hiệu năng}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\bibname}{Tài liệu tham khảo và phạm vi đối chiếu}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\titleformat{\chapter}[display]{\bfseries}{\large CHƯƠNG \thechapter}{7pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-8pt}{18pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{13pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\setstretch{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\hyphenpenalty=8000
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[itemize]{leftmargin=1.4em,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=3pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small KTPM: Kiến trúc, cải tiến và kiểm chứng hiệu năng}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small KTPM: Kiến trúc, cải tiến và kiểm chứng hiệu năng}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.4pt}}
+\tikzset{component/.style={draw=black,line width=.5pt,rounded corners=2pt,fill=white,
+  align=center,inner sep=6pt,font=\small},
+  flow/.style={-{Stealth[length=2mm]},line width=.65pt},
+  notice/.style={flow,dashed}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\sourcenote}[1]{\par{\footnotesize\textit{#1}}\par}
+\newcommand{\readingnote}[1]{\begin{quote}\small\textbf{Cách đọc.} #1\end{quote}}
+% Thông tin bìa: điền hai trường dưới đây khi nhóm cung cấp.
+\newcommand{\GiangVien}{\makebox[88mm][l]{\dotfill}}
+\newcommand{\LopHoc}{\makebox[88mm][l]{\dotfill}}
+\newcommand{\SinhVienMot}{Nguyễn Duy Trường - 24021650}
+\newcommand{\SinhVienHai}{Lê Tuấn Thành - 24021660}
+\newcommand{\SinhVienBa}{Vũ Nam Hải - 24021420}
+
+\hypersetup{pageanchor=false}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\draw[line width=1.3pt] ([xshift=16mm,yshift=-16mm]current page.north west)
+  rectangle ([xshift=-16mm,yshift=16mm]current page.south east);
+\draw[line width=.55pt] ([xshift=17.3mm,yshift=-17.3mm]current page.north west)
+  rectangle ([xshift=-17.3mm,yshift=17.3mm]current page.south east);
+\node[anchor=north,align=center,inner sep=0pt,text width=160mm,
+  font=\fontsize{13}{17}\selectfont\bfseries]
+  at ([yshift=-25mm]current page.north)
+  {ĐẠI HỌC QUỐC GIA HÀ NỘI\\TRƯỜNG ĐẠI HỌC CÔNG NGHỆ};
+\node[inner sep=0pt] at ([yshift=-68mm]current page.north)
+  {\includegraphics[width=31mm,height=31mm,keepaspectratio]{assets/uet-logo.png}};
+\node[anchor=north,align=center,inner sep=0pt,text width=160mm,
+  font=\fontsize{19}{25}\selectfont\bfseries]
+  at ([yshift=-113mm]current page.north)
+  {BÁO CÁO BÀI TẬP LỚN\\MÔN KIẾN TRÚC PHẦN MỀM};
+\node[anchor=north,align=center,inner sep=0pt,text width=162mm,
+  font=\fontsize{16}{22}\selectfont]
+  at ([yshift=-145mm]current page.north)
+  {CHỦ ĐỀ: CẢI TIẾN HỆ THỐNG\\ĐẤU GIÁ TRỰC TUYẾN KTPM};
+\node[anchor=north west,inner sep=0pt]
+  at ([xshift=47mm,yshift=-182mm]current page.north west)
+  {\begin{minipage}{139mm}
+   \fontsize{13}{19}\selectfont
+   \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.05}
+   \begin{tabular}{@{}>{\bfseries}p{31mm}p{108mm}@{}}
+   Giảng viên: & \GiangVien \\
+   Lớp: & \LopHoc \\
+   Sinh viên: & \SinhVienMot \\
+   & \SinhVienHai \\
+   & \SinhVienBa \\
+   \end{tabular}
+   \end{minipage}};
+\node[anchor=south,inner sep=0pt,font=\fontsize{12}{15}\selectfont\bfseries]
+  at ([yshift=25mm]current page.south) {Hà Nội - 2026};
+\end{tikzpicture}
+\null
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+{\small\vspace*{4mm}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Ý tưởng và định hướng hệ thống}
+\label{chap:idea}
+
+\section{Bài toán và mục tiêu}
+Hệ thống KTPM phục vụ đấu giá trực tuyến: người bán tạo phiên cho một món hàng,
+người mua tìm phiên và đặt giá, hệ thống xác định giá hiện tại cùng người thắng
+khi phiên kết thúc. Khó khăn chính xuất hiện khi nhiều người cùng đặt giá hoặc
+nhiều phiên cùng đến hạn. Ứng dụng phải bảo vệ kết quả nghiệp vụ trong khi vẫn
+phản hồi đủ nhanh để người dùng tiếp tục tham gia~\cite{baseline,architecture}.
+
+Phần ý tưởng trong chương này được tổng hợp từ chức năng, luật nghiệp vụ và
+cấu trúc đã có trong mã nguồn; đây là cách trình bày lại mục tiêu của hệ thống,
+không phải bản yêu cầu gốc được giả định tồn tại trước dự án.
+
+Ba mục tiêu định hướng việc triển khai và cải tiến là:
+\begin{enumerate}
+\item \textbf{Đúng kết quả đấu giá:} giá, lịch sử đặt giá và người dẫn đầu phải nhất quán;
+bid chỉ được chấp nhận khi phiên và mức tiền còn hợp lệ.
+\item \textbf{Phục vụ ổn định khi có tải:} giảm thời gian tranh chấp không cần thiết,
+xử lý nhiều phiên đến hạn và giới hạn lượng việc có thể nhận.
+\item \textbf{Dễ sử dụng và có thể kiểm chứng:} người dùng nhìn rõ giá/trạng thái;
+nhóm phát triển có số liệu, kiểm thử và tài liệu để giải thích thay đổi.
+\end{enumerate}
+
+\section{Đối tượng và luồng nghiệp vụ}
+Hệ thống có người dùng với quyền USER hoặc ADMIN. ``Người bán'' và ``người đặt giá''
+là vai trò nghiệp vụ của tài khoản trong từng phiên. Các đối tượng chính gồm
+tài khoản, phiên đấu giá và lượt đặt giá (bid). Tài khoản gắn với phiên đã tạo
+và lịch sử tham gia; phiên lưu người bán, mốc thời gian, mức giá, bước giá tối thiểu,
+trạng thái và bid dẫn đầu~\cite{baseline,architecture,bidding}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=8mm]
+\node[component,text width=33mm] (create) {Người bán\\tạo phiên};
+\node[component,text width=33mm,right=of create] (find) {Người mua\\tìm và xem phiên};
+\node[component,text width=33mm,right=of find] (bid) {Đặt giá\\và kiểm tra luật};
+\node[component,text width=33mm,below=of bid] (save) {Ghi nhận giá\\và người dẫn đầu};
+\node[component,text width=33mm,left=of save] (close) {Đến hạn\\đóng phiên};
+\node[component,text width=33mm,left=of close] (result) {Xác định kết quả\\và lịch sử};
+\draw[flow] (create)--(find);\draw[flow] (find)--(bid);\draw[flow] (bid)--(save);
+\draw[flow] (save)--(close);\draw[flow] (close)--(result);
+\end{tikzpicture}
+\caption{Luồng nghiệp vụ tổng quát của hệ thống đấu giá.}
+\end{figure}
+
+\section{Phạm vi và cách chia hai pha}
+Pha 1 xây dựng chức năng nền tảng: đăng ký/đăng nhập, tạo và duyệt phiên, đặt giá
+thủ công, lịch sử, hoạt động cá nhân và quản trị. Backend là nơi kiểm tra luật;
+database lưu kết quả chuẩn. Các cơ chế tiền thập phân chính xác và phân trang
+đã có từ pha này~\cite{baseline,ux}.
+
+Pha 2 giữ nền tảng đó và cải tiến cách thực thi: rút ngắn đoạn giữ khóa khi bid,
+xử lý lịch theo lô, tách worker, chạy nhiều API, bổ sung outbox/SSE, tối ưu
+đường đọc, kiểm soát quá tải và quan sát vận hành. UX/UI và hai đồ thị tri thức
+(knowledge graph, KG) hỗ trợ sử dụng, học kiến trúc và bàn giao~\cite{phase2,ux,kg}.
+
+\begin{table}[H]
+\centering\caption{Các mốc dùng để đọc báo cáo.}\small
+\begin{tabularx}{\textwidth}{@{}P{32mm}P{35mm}Y@{}}
+\toprule\rowcolor{black!8} Nội dung & Mốc tham chiếu & Ý nghĩa \\
+\midrule
+Baseline Pha 1 & \code{ce88e58} & Mã nguồn trước cải tiến và KG Pha 1. \\
+Cải tiến Pha 2 & \code{3b79296}, \code{fc48129} & Cải tiến backend/realtime và luồng UX tìm phiên, đặt giá. \\
+Hồ sơ đo nhóm & 27/11/2026 & Kết quả kiểm chứng được cung cấp; chưa xác minh toàn bộ cùng SHA đang đối chiếu. \\
+Công cụ bổ sung & 04--06/12/2026 & KG Pha 2 và launcher dashboard local. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\chapter{Pha 1: Hệ thống nền tảng}
+\label{chap:phase1}
+
+\section{Kiến trúc và công nghệ ban đầu}
+Pha 1 là monolith theo module và phân lớp: nghiệp vụ nằm trong cùng ứng dụng
+backend, được chia thành API, application, domain và infrastructure.
+Trình duyệt React gọi REST/JSON; Nginx phục vụ frontend và chuyển tiếp request
+đến một tiến trình Spring Boot. Scheduler cũng chạy trong tiến trình này.
+JPA/Hibernate truy cập PostgreSQL để lưu tài khoản, phiên và bid~\cite{baseline,architecture}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=8mm]
+\node[component,text width=105mm] (react) {Trình duyệt React\\REST/JSON; làm mới để thấy thay đổi};
+\node[component,text width=105mm,below=of react] (nginx) {Nginx\\Phục vụ giao diện và reverse proxy};
+\node[component,text width=105mm,below=of nginx] (backend) {Một tiến trình Spring Boot\\REST API + scheduler tuần tự\\Application / Domain / JPA};
+\node[component,text width=105mm,below=of backend] (db) {PostgreSQL\\users / auctions / bids};
+\draw[flow] (react)--(nginx);\draw[flow] (nginx)--(backend);\draw[flow] (backend)--node[right,font=\small]{Đọc / ghi}(db);
+\end{tikzpicture}
+\caption{Topology triển khai Pha 1: API và xử lý lịch dùng chung một backend.}
+\end{figure}
+
+Các công nghệ cốt lõi của project gồm Java/Spring Boot ở backend, React/TypeScript
+ở frontend và PostgreSQL ở tầng dữ liệu. JWT phục vụ xác thực; các lớp Store
+và UnitOfWork tạo ranh giới truy cập dữ liệu và giao dịch. Đây là nền tảng được
+tiếp tục sử dụng ở Pha 2, thay vì viết lại hệ thống bằng một bộ công nghệ khác.
+
+\section{Các chức năng và cơ chế đã có}
+Pha 1 đã có luồng tài khoản, tạo phiên một ảnh, tìm và xem phiên, đặt giá thủ công,
+lịch sử, phân trang, hoạt động cá nhân và các thao tác theo quyền seller/admin.
+Tiền được xử lý bằng BigDecimal ở backend; frontend dùng decimal.js và
+lossless-json để tránh mất độ chính xác do số thực hoặc ID lớn. Phân trang
+tối đa 100 phần tử và unique index bảo vệ một bid WINNING mỗi phiên cũng đã có.
+Những phần này là chức năng kế thừa, không được tính lại thành tính năng mới
+của Pha 2~\cite{baseline,ux}.
+
+Khi đặt giá, baseline khóa hàng phiên từ đầu transaction, sau đó tải và thay đổi
+các entity liên quan. Cách làm bảo vệ tính nhất quán, nhưng kéo dài đoạn giữ khóa
+khi nhiều bid cùng tranh một phiên. Scheduler quét các phiên đến hạn rồi xử lý
+tuần tự, chu kỳ 5 giây; nhiều phiên cùng đến hạn phải chờ theo lượt~\cite{bidding,jobs}.
+
+\section{Những vấn đề cần giải quyết}
+Các điểm sau là động lực cải tiến, không hàm ý mọi request Pha 1 đều chậm hoặc sai.
+Mức độ ảnh hưởng phụ thuộc workload, số người cùng tham gia một phiên và số phiên
+đến hạn~\cite{baseline,phase2}.
+
+\begin{table}[H]
+\centering\caption{Hạn chế Pha 1 và yêu cầu đặt ra cho Pha 2.}\small
+\begin{tabularx}{\textwidth}{@{}P{39mm}YY@{}}
+\toprule\rowcolor{black!8} Hạn chế & Ảnh hưởng & Yêu cầu cải tiến \\
+\midrule
+Khóa phiên sớm khi bid & Các request cùng phiên tranh hàng dữ liệu, có thể đọc giá cũ. & Rút ngắn đoạn giữ khóa nhưng giữ đúng giá/người thắng. \\
+Scheduler tuần tự & Nhiều phiên cùng hạn xử lý chậm dần. & Batch, song song có giới hạn và nhận việc độc quyền. \\
+API và scheduler chung tiến trình & Cạnh tranh tài nguyên, cùng vòng đời khởi động. & Tách tiến trình worker, mở rộng độc lập. \\
+Một backend phục vụ request & Tải và sự cố tập trung vào một instance. & Nhiều API phối hợp được công việc và sự kiện. \\
+Người xem phải làm mới & Khó theo dõi giá/trạng thái kịp thời. & Cập nhật tự động, reconnect và đồng bộ lại. \\
+Dữ liệu tăng & Đường tìm kiếm, lịch sử và quét lịch có thể tốn chi phí hơn. & Index đúng truy vấn, phân trang và cache phù hợp. \\
+Thiếu giới hạn tải & Request chờ tài nguyên khi tải dồn. & Hạn chế lượng việc nhận, pool/queue/timeout hữu hạn. \\
+Ít số liệu chẩn đoán & Khó tách nguyên nhân query, khóa hay JVM. & Metric phục vụ kiểm chứng và vận hành. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\chapter{Pha 2: Thiết kế và các cải tiến đã triển khai}
+\label{chap:phase2}
+
+\section{Kiến trúc cải tiến và cách triển khai}
+Cách gọi sát mã nguồn là \textbf{monolith theo module và phân lớp, có các cổng và
+bộ chuyển đổi (ports and adapters), triển khai nhiều API replica và worker riêng,
+dùng chung codebase/JAR và PostgreSQL}. Các Store/UnitOfWork làm ranh giới cho
+application/domain; JPA/JDBC và web thuộc phần triển khai. Một số thành phần
+realtime gọi trực tiếp infrastructure, nên không xem mọi module đều tuân thủ
+hexagonal architecture tuyệt đối~\cite{architecture,phase2}.
+
+Đây là thay đổi topology triển khai và cách phối hợp công việc. Hai API không
+sở hữu database riêng; worker dùng cùng ứng dụng với profile khác. Vì vậy hệ
+thống chưa trở thành tập microservice độc lập. Outbox cũng không phải nhật ký
+sự kiện để tái dựng toàn bộ dữ liệu (event sourcing), và chưa có read model
+riêng để gọi là CQRS đầy đủ.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=8mm]
+\node[component,text width=125mm] (client) {React + TanStack Query\\REST + SSE; reconnect và đọc lại trạng thái};
+\node[component,text width=125mm,below=of client] (proxy) {Nginx: least\_conn, rate limit, giới hạn kết nối SSE};
+\node[component,text width=49mm,below=11mm of proxy,xshift=-33mm] (a1) {API 1 -- profile api\\REST / LISTEN / SSE};
+\node[component,text width=49mm,below=11mm of proxy,xshift=33mm] (a2) {API 2 -- profile api\\REST / LISTEN / SSE};
+\node[component,text width=49mm,below=17mm of a1] (worker) {Worker -- profile worker\\Batch + lease/token\\Outbox relay};
+\node[component,text width=49mm,below=17mm of a2] (db) {PostgreSQL dùng chung\\Dữ liệu nghiệp vụ\\Lease + bảng outbox};
+\draw[flow] (client)--(proxy);
+\draw[flow] (proxy.south)--(a1.north);\draw[flow] (proxy.south)--(a2.north);
+\draw[flow] (a1.south)--(db.north west);\draw[flow] (a2.south)--(db.north);
+\draw[flow] (worker.east)--(db.west);
+\draw[notice] (db.east)--++(6mm,0)|-(a2.east);
+\draw[notice] (db.north west)--++(-4mm,0)|-(a1.east);
+\end{tikzpicture}
+\caption{Pha 2 tách nguồn lực API/worker và dùng PostgreSQL phối hợp công việc. Nét đứt: NOTIFY tới cả hai API.}
+\label{fig:phase2}
+\end{figure}
+
+Docker Compose mô tả năm service: PostgreSQL, hai API, worker và frontend/Nginx.
+Nginx phân tải theo least\_conn. Cổng 5173 phục vụ giao diện qua proxy; cổng 8080
+đi thẳng API đầu để chẩn đoán và đo tải. Đi thẳng 8080 bỏ qua rate limit Nginx.
+Worker có endpoint health/metrics nội bộ, nhưng không nằm trong upstream xử lý
+request nghiệp vụ của người dùng~\cite{phase2,config}.
+
+\section{Cải tiến giao dịch đặt giá đồng thời}
+\subsection{Từ khóa sớm sang cập nhật có điều kiện}
+Pha 2 đọc snapshot, tức trạng thái phiên vừa lấy từ database, rồi kiểm tra luật.
+Thao tác reservation dùng compare-and-set (CAS): UPDATE chỉ thành công nếu
+current\_price và winning\_bid\_id còn khớp snapshot, phiên ACTIVE và thời gian
+còn hợp lệ. PostgreSQL vẫn lấy khóa hàng khi UPDATE; cải tiến là rút ngắn đoạn
+giữ khóa, không phải loại bỏ khóa hay bảo đảm request không bao giờ chờ.
+SQL kiểm tra deadline bằng clock\_timestamp() trong RETURNING sau khi lấy khóa,
+để chặn cả request đã chờ qua giờ đóng~\cite{bidding}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=7mm]
+\node[component,text width=35mm] (s) {Đọc snapshot\\và kiểm tra luật};
+\node[component,text width=35mm,right=of s] (cas) {CAS tại database\\giá + bid dẫn đầu};
+\node[component,text width=35mm,right=of cas] (write) {Ghi bid + giá\\và outbox};
+\node[draw,dashed,fit=(s)(cas)(write),inner sep=4mm,label={[font=\small]above:Cùng một transaction ở mỗi lần thử}] (tx) {};
+\draw[flow] (s)--(cas);\draw[flow] (cas)--(write);
+\end{tikzpicture}
+\caption{Đọc snapshot, CAS và ghi bid thuộc cùng một giao dịch; khi thất bại phải rollback trước lần thử mới.}
+\end{figure}
+
+\subsection{Các bất biến được bảo vệ}
+Bid mới, việc chuyển bid dẫn đầu cũ sang OUTBID, giá/người dẫn đầu mới và thông báo
+outbox cùng commit hoặc cùng rollback. Unique index WINNING tiếp tục bảo vệ
+tối đa một bid dẫn đầu mỗi phiên. Người bán không được đặt giá vào phiên của mình;
+Pha 2 bổ sung luật người đang dẫn đầu không tự đặt giá tiếp. Tiền phải đáp ứng
+mức giá/bước giá và giới hạn kiểu dữ liệu~\cite{bidding,baseline}.
+
+Nếu reservation thất bại do snapshot thay đổi, backend mở transaction mới và kiểm tra
+lại, tối đa \textbf{16 lần thử tổng cộng}. Backend giữ nguyên mức tiền người dùng đã gửi,
+không tự nâng giá. Hết ngân sách tranh chấp trả 409. Mutation frontend đặt
+\code{retry: false}; trình duyệt không tự phát lại POST khi kết quả commit chưa rõ.
+Chống nhấp đôi ở UI chưa tương đương cơ chế Idempotency-Key trên server~\cite{bidding,ux}.
+
+\section{Batch, worker và quyền sở hữu công việc}
+\subsection{Nhận việc không chặn cả lô}
+Scheduler nhận một batch giới hạn bằng FOR UPDATE SKIP LOCKED. Phiên đang bị khóa
+được bỏ qua ở lượt claim, để các phiên khác vẫn có thể được xử lý. Mỗi worker mặc định
+có 4 luồng và sức chứa 64 job đang chạy/chờ. Mỗi phiên có transaction riêng;
+một phiên lỗi không rollback cả batch. Đóng trạng thái nhiều bid được thay bằng
+bulk UPDATE~\cite{jobs}.
+
+\subsection{Lease, token và khôi phục}
+Lease là quyền giữ việc trong thời gian hữu hạn. Claim có token UUID và lease 60 giây.
+Sau khi khóa hàng, lifecycle kiểm tra token/lease trước khi thực hiện; complete/retry
+cũng ràng buộc token để worker cũ không can thiệp lượt claim mới. UUID ở đây là dấu
+nhận diện lượt nhận việc, không phải bộ đếm fencing tăng đơn điệu~\cite{jobs}.
+
+Khi worker chết, công việc đủ điều kiện được nhận lại ở lần quét sau khi lease hết hạn.
+Đây không phải xử lý tức thì tại thời điểm lease hết. Khi lỗi, backoff chờ thử lại tăng
+từ 2 đến tối đa 60 giây. Chưa có gia hạn lease, dead-letter queue hay ngưỡng ngừng
+thử sau số lần thất bại. Mở/đóng lặp lại giữ kết quả; phiên có bid kết thúc ENDED,
+phiên không có bid kết thúc FAILED~\cite{jobs}.
+
+\section{Outbox, realtime và đồng bộ trạng thái}
+Transactional Outbox ghi thông báo vào bảng outbox trong cùng transaction với
+thay đổi nghiệp vụ. Trigger chỉ lưu ID phiên và thời gian, đủ để báo rằng trạng thái
+cần được đọc lại. Relay claim tối đa 100 dòng, gom ID trùng, gọi pg\_notify và đánh dấu
+published\_at trong cùng transaction; rollback giữ các dòng chưa phát để thử lại.
+Thông báo đã phát được dọn theo retention 24 giờ~\cite{realtime}.
+
+Mỗi API giữ một connection LISTEN để nhận broadcast từ PostgreSQL, rồi chuyển sự kiện
+qua Server-Sent Events (SSE), tức luồng thông báo một chiều từ server tới trình duyệt.
+SSE có giới hạn client, queue và sender; client chậm có thể bị ngắt. Nginx tắt buffering
+cho route này~\cite{realtime,config}.
+
+Frontend gom sự kiện trong cửa sổ 150 ms, đánh dấu dữ liệu cache cần làm mới rồi lấy
+trạng thái chuẩn bằng REST. Query dùng staleTime 2 giây: dữ liệu trở thành cũ sau
+khoảng này, không phải tự xóa cache hay tự polling mỗi 2 giây. Khi reconnect, focus
+hoặc online trở lại, frontend đồng bộ lại; khi mất realtime, polling dự phòng 10 giây~\cite{realtime,ux}.
+
+\readingnote{published\_at xác nhận relay đã commit, không xác nhận mọi trình duyệt đã nhận.
+LISTEN/NOTIFY và SSE hiện không replay theo Last-Event-ID. Cơ chế bảo đảm khôi phục
+trạng thái hiện tại bằng REST, không phải giao mọi sự kiện đúng một lần.}
+
+\section{Truy vấn, kiểm soát tải và quan sát}
+\subsection{Index và đường đọc}
+Migration bổ sung index hàng đợi theo trạng thái/thời gian, trạng thái/ID cho phân trang,
+xếp hạng và trạng thái bid, cùng GIN trigram trên tên để hỗ trợ tìm kiếm.
+Phân trang tối đa 100 và tiền chính xác được giữ từ baseline. Index có chi phí ghi;
+planner vẫn có thể chọn scan với tên quá ngắn hoặc tập dữ liệu nhỏ. Cần dùng query plan
+và workload thực để đánh giá, không mặc định mọi query đều nhanh hơn~\cite{phase2,realtime}.
+
+\subsection{Rate limit và giới hạn sức chứa}
+Admission filter dùng semaphore trước bước JWT/database, giới hạn 48 request đồng thời
+mỗi API; hết chỗ trả 503 kèm Retry-After: 1. Đây là kiểm soát sức chứa, khác rate limiting
+theo số request trong một khoảng thời gian tại Nginx~\cite{config}.
+
+\begin{table}[H]
+\centering\caption{Các giới hạn mặc định trong cấu hình Pha 2.}\small
+\begin{tabularx}{\textwidth}{@{}P{43mm}P{35mm}Y@{}}
+\toprule\rowcolor{black!8} Cơ chế & Giá trị & Phạm vi / ý nghĩa \\
+\midrule
+Admission API & 48 request/API & Hết slot trả 503 và Retry-After trước JWT/DB. \\
+Pool PostgreSQL & 12/API; 8/worker & Hai API + một worker tối đa 32 connection cấu hình. \\
+Scheduler executor & 4 luồng; 64 job & Giới hạn job đang chạy/chờ mỗi worker. \\
+Nginx bid/lịch sử & 10 request/giây/IP; burst 20 & Áp dụng route bid và lịch sử, hiện chung GET/POST. \\
+Nginx login/register & 3 request/giây/IP; burst 10 & Trả 429 khi vượt rate limit. \\
+SSE & 200 client/API; 5/IP tại Nginx & Giới hạn theo instance và theo IP, không phải tài khoản. \\
+Timeout & Khóa 2 s; SQL 5 s; transaction 8 s & Giới hạn thời gian chờ tài nguyên. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+Mỗi API lấy connection LISTEN từ chính DataSource/Hikari pool. Tổng pool là
+$2\times12+8=32$, không cộng thêm hai LISTEN ngoài pool thành 34.
+Khi tăng replica phải tính lại tổng kết nối cùng client quản trị và đo tải.
+Giới hạn theo IP có thể gộp nhiều người dùng chung NAT; cổng 8080 không đi qua Nginx~\cite{config,realtime}.
+
+\subsection{Metric phục vụ chẩn đoán}
+Actuator/Micrometer expose HTTP, repository, HikariCP, JVM/GC, CPU và các metric
+riêng cho bid retry/reservation, scheduler, outbox, SSE, request bị từ chối và PostgreSQL
+lock waiters. Health công khai; metrics/Prometheus yêu cầu ADMIN. Mẫu PostgreSQL lấy
+mỗi 15 giây; timer reservation gồm thực thi SQL và chờ khóa, không đo riêng thời gian
+giữ khóa. Việc có metric chưa đồng nghĩa đã có dashboard Grafana hoặc mục tiêu SLO~\cite{config}.
+
+\section{Cải tiến UX/UI và các mẫu thiết kế}
+\subsection{Hành trình tìm phiên và đặt giá}
+Giao diện ứng dụng được đổi sang tông xanh rừng--kem, thẻ phiên rõ trạng thái/đếm ngược,
+skeleton khi tải, thông báo lỗi có thao tác thử lại và trạng thái trống có hướng dẫn.
+Đây là màu của ứng dụng; bản báo cáo này sử dụng đen--trắng theo yêu cầu trình bày.
+Bộ lọc cho phép xóa riêng từng điều kiện hoặc toàn bộ, hiển thị điều kiện đang áp dụng
+và đồng bộ từ khóa khi dùng Back/Forward~\cite{ux}.
+
+Trang chi tiết phân tách món hàng, giá, người dẫn đầu và lịch sử. Trên điện thoại,
+form đặt giá nằm trước mô tả, có lối tắt ở đáy và liên kết đến form/lịch sử.
+Input 16 px và vùng bấm chính tối thiểu 44 px giúp thao tác dễ hơn.
+Nhãn, hướng dẫn và lỗi nối với thuộc tính accessibility; menu đóng bằng Escape
+và trả focus về nút mở~\cite{ux}.
+
+Form hiển thị trước số tiền chuẩn bị gửi, cảnh báo dưới mức tối thiểu và chuẩn hóa
+khoảng trắng. Nút gợi ý chỉ điền input; nút Đặt giá mới gửi POST. Khi xung đột,
+dữ liệu được làm mới nhưng vẫn giữ mức tiền đã nhập. Đây là cải thiện UX quanh
+cơ chế tiền chính xác và đặt giá thủ công đã có~\cite{ux}.
+
+\subsection{Các pattern có căn cứ trong mã}
+\begin{table}[H]
+\centering\caption{Mẫu thiết kế và cơ chế tổ chức đã sử dụng.}\small
+\begin{tabularx}{\textwidth}{@{}P{48mm}Y@{}}
+\toprule\rowcolor{black!8} Mẫu / cơ chế & Biểu hiện trong hệ thống \\
+\midrule
+Service Layer & BiddingService, AuctionService, AdminService điều phối ca sử dụng. \\
+Repository/Store và Adapter & Interface domain được JpaAuctionStore, JpaBidStore và JpaUserStore triển khai. \\
+Dependency Injection & Constructor và ApplicationConfiguration ghép phụ thuộc cụ thể. \\
+Unit of Work & UnitOfWork/SpringUnitOfWork xác định ranh giới transaction. \\
+Optimistic concurrency + retry & Reservation có điều kiện theo snapshot, giới hạn 16 lần thử tổng cộng. \\
+Transactional Outbox và pub/sub & Trigger, relay, LISTEN/NOTIFY và SSE phối hợp thông báo sau commit. \\
+Hàng đợi hữu hạn & Worker claim việc, executor xử lý; semaphore hạn chế lượng việc đang giữ. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+Các tên này mô tả cơ chế thực có, không hàm ý project áp dụng mọi mẫu GoF.
+Trong phần mã đã đối chiếu chưa có Kafka/RabbitMQ, Redis, Saga, CQRS với read model
+riêng hay event sourcing~\cite{architecture,bidding,jobs,realtime,config}.
+
+\section{KG và công cụ bàn giao}
+KG là đồ thị tri thức (knowledge graph), biểu diễn tệp, lớp, hàm và quan hệ để học
+kiến trúc, tìm kiếm và tra cứu source. Hai snapshot dùng để đối chiếu hai pha;
+số node/edge lớn hơn thể hiện nội dung mô hình hóa nhiều hơn, không phải thước đo
+trực tiếp của chất lượng phần mềm~\cite{kg}.
+
+\begin{table}[H]
+\centering\caption{Hai snapshot KG đã tạo.}\small
+\begin{tabularx}{\textwidth}{@{}YYrrrr@{}}
+\toprule\rowcolor{black!8} Snapshot & Commit & Tệp & Nút & Quan hệ & Tầng / tour \\
+\midrule
+KG Pha 1 & \code{ce88e58} & 130 & 448 & 1.169 & 10 / 13 \\
+KG Pha 2 & \code{fc48129} & 154 & 532 & 1.593 & 10 / 14 \\
+\bottomrule\end{tabularx}
+\end{table}
+
+KG Pha 2 có tìm kiếm, duyệt tầng và tour qua bid/worker/outbox/SSE. Validation cấu trúc
+không có issue, còn hai cảnh báo node tách rời. Bao phủ 154/154 tệp theo inventory
+không có nghĩa mọi chi tiết ngữ nghĩa đã được mô hình hóa.
+
+Hai file \code{Mo-KG-Pha-1.cmd} và \code{Mo-KG-Pha-2.cmd} gọi launcher PowerShell,
+mở dashboard lần lượt tại \code{127.0.0.1:5181} và \code{127.0.0.1:5180}.
+Launcher khởi động Node nền hoặc tái sử dụng tiến trình đã xác minh, rồi mở URL có token.
+Đã có smoke test khởi động mới, mở lại và chạy từ thư mục khác trên Windows PowerShell 5.1.
+Viewer chỉ chạy local; không tự chạy backend hay tự tạo lại KG. Các launcher bổ sung
+ngày 06/12/2026 chưa thuộc commit Pha 2 nêu trên~\cite{kg}.
+
+\chapter{Đo đạc và so sánh hiệu năng}
+\label{chap:measurement}
+
+\section{Nguồn bằng chứng và các đợt kiểm chứng}
+Phần này tổng hợp kết quả đã lưu trong project và báo cáo do nhóm cung cấp, không phải
+lượt chạy benchmark mới. Các mốc được tách riêng để tránh gộp kết quả khác phiên bản.
+
+\begin{table}[H]
+\centering\caption{Kết quả kiểm chứng theo hồ sơ và thời điểm.}\small
+\begin{tabularx}{\textwidth}{@{}P{27mm}YY@{}}
+\toprule\rowcolor{black!8} Hồ sơ & Kết quả được ghi nhận & Giới hạn sử dụng \\
+\midrule
+19/10/2026 & 42 backend, 32 frontend, 9 E2E, 20 test công cụ. Hai API và worker chạy bằng tiến trình Java. & Docker mới kiểm tra cấu hình; chưa đo full Kaggle P1/P2. \\
+UX 27/10/2026 & Tài liệu ghi 41 unit test; log E2E ghi 10 passed, 1 skipped. & Chưa còn log full-suite chứng minh số 41; SSE replica skip trong lượt chỉ có một API. \\
+Nhóm 27/11/2026 & 43/43 backend; 32/32 frontend; 9/9 E2E; 26/26 Python; NFR 4/4; Chaos 11/11. & Dẫn theo báo cáo nhóm và phạm vi bài thử; chưa tái chạy khi biên soạn. \\
+\bottomrule\end{tabularx}
+\end{table}
+\sourcenote{Nguồn: báo cáo kiểm chứng local, tài liệu UX và báo cáo nhóm~\cite{validation,ux,measurement}.}
+
+Báo cáo ngày 27/11 mô tả một bản sửa SSE khi mở stream thứ 201, gồm
+DispatcherType.ERROR, hai hàm xử lý lỗi event-stream và một test hồi quy, nâng số test
+backend lên 43. Những symbol và script NFR/Chaos/tải mở rộng tương ứng chưa tìm thấy
+trong checkout \code{fc48129}. Vì vậy các kết quả mới hơn được ghi là kết quả của
+hồ sơ nhóm; chưa khẳng định toàn bộ bản sửa đó có trong SHA đang đối chiếu~\cite{measurement,config,validation}.
+
+\section{Môi trường, phương pháp và chỉ số}
+\subsection{Điều kiện đo không đồng nhất}
+\begin{table}[H]
+\centering\caption{Điều kiện đối chiếu Pha 1 và Pha 2.}\small
+\begin{tabularx}{\textwidth}{@{}P{30mm}YY@{}}
+\toprule\rowcolor{black!8} Điều kiện & Pha 1 & Pha 2 theo báo cáo nhóm \\
+\midrule
+Hạ tầng & Kaggle Linux KVM, 4 vCPU; backend, PostgreSQL và client cùng kernel. & Windows Docker Compose; benchmark gọi trực tiếp API :8080. \\
+JVM / tài nguyên & -Xms256m -Xmx512m; thông tin môi trường lưu theo trial. & Chưa đủ CPU/RAM/hạn mức Docker để ghép tương đương. \\
+Số lần lặp & Trung vị (median) 3 trial mỗi tổ hợp. & 1 repeat cho 13 kịch bản hồi quy cốt lõi. \\
+Phạm vi tải & Có soak 300 giây, ramp 150 giây. & Không chạy lại soak/ramp trong phép đối chiếu được trình bày. \\
+Đường request & Một backend và client phát tải cùng kernel. & Một API, admission 48 slot; chưa đo tổng throughput hai API qua Nginx. \\
+\bottomrule\end{tabularx}
+\end{table}
+\sourcenote{Nguồn: báo cáo Pha 1 và báo cáo nhóm mục 3~\cite{baseline,measurement}.}
+
+Bộ \code{compare_benchmarks.py} từ chối đối chiếu tự động vì thiếu/khác cases và repeats.
+Các bảng sau vì vậy là \textbf{đối chiếu khác môi trường (cross-environment)};
+chưa cô lập riêng tác động của thay đổi kiến trúc. Chưa có phép đo open-loop theo
+tốc độ request đến cố định trong hồ sơ được đọc~\cite{measurement,baseline}.
+
+\subsection{Cách đọc RPS, độ trễ và mã phản hồi}
+\begin{itemize}
+\item $c$: số request/worker phát tải đồng thời.
+\item \textbf{Total RPS}: tổng request hoàn tất mỗi giây; \textbf{OK RPS}: chỉ request
+thành công theo bộ đo (harness). Một request bị từ chối nhanh cũng có thể làm total RPS tăng.
+\item \textbf{p95/p99 OK}: ngưỡng độ trễ mà khoảng 95\%/99\% mẫu thành công không vượt quá;
+không đại diện thời gian chờ của mọi request bị từ chối. P1 dùng trung vị percentile
+từng trial, không phải percentile gộp tất cả mẫu.
+\end{itemize}
+
+\begin{table}[H]
+\centering\caption{Phân biệt kết quả HTTP và lỗi kết nối.}\small
+\begin{tabularx}{\textwidth}{@{}P{28mm}Y@{}}
+\toprule\rowcolor{black!8} Kết quả & Ý nghĩa khi đọc số liệu \\
+\midrule
+200/201/204 & Request thành công tùy endpoint. \\
+409 & Xung đột nghiệp vụ: giá/snapshot, người đang dẫn đầu hoặc ngoài hạn; không quy toàn bộ cho chờ khóa. \\
+503 & Từ chối khi hết sức chứa; giúp phòng quá tải nhưng vẫn làm giảm tỷ lệ phục vụ thành công. \\
+429 & Vượt rate limit Nginx. \\
+Mã 0 trong harness & Lỗi kết nối/không nhận được HTTP response, không phải mã HTTP hợp lệ. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\section{Đối chiếu REST Pha 1 và Pha 2}
+Hai bảng dưới giữ đủ 22 lượt REST tại $c=10$ và $c=50$ trong nguồn nhóm.
+Các cột độ trễ là p95 của request thành công. ``Đạt'' là trạng thái audit được nguồn
+ghi nhận; tỷ lệ lỗi ngoài dự kiến được tách khỏi xung đột nghiệp vụ 409.
+Toàn bộ tỷ số P1/P2 chỉ mang tính tham khảo vì khác môi trường~\cite{measurement}.
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu REST tại $c=10$ (khác môi trường). Nguồn: \cite{measurement}, mục 3.2.}
+\label{tab:rest-10}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}rrrrrY@{}}
+\toprule
+\rowcolor{black!8}
+Kịch bản & \shortstack{P1 OK\\RPS} & \shortstack{P2 OK\\RPS} & \shortstack{P1 p95\\(ms)} & \shortstack{P2 p95\\(ms)} & \shortstack{P2 lỗi\\ngoài dự kiến} & Audit P2 \\
+\midrule
+authenticated\_get & 423,06 & 1.558,45 & 36,03 & 8,77 & 0,00\% & Đạt \\
+read\_small & 295,60 & 755,12 & 52,40 & 19,12 & 0,00\% & Đạt \\
+read\_large & 291,62 & 1.148,23 & 54,75 & 12,59 & 0,00\% & Đạt \\
+history\_deep & 341,33 & 1.234,99 & 44,49 & 11,34 & 0,00\% & Đạt \\
+bid\_hot & 86,53 & 158,20 & 60,13 & 26,28 & 0,00\% & Đạt \\
+bid\_many & 263,16 & 753,17 & 55,43 & 18,76 & 0,00\% & Đạt \\
+create & 302,81 & 841,93 & 46,55 & 17,19 & 0,00\% & Đạt \\
+delete & 408,72 & 808,60 & 37,75 & 19,78 & 0,00\% & Đạt \\
+login & 31,24 & 121,57 & 382,76 & 98,49 & 0,00\% & Đạt \\
+mixed & 276,81 & 1.127,06 & 57,63 & 17,10 & 0,00\% & Đạt \\
+deadline & 35,06 & 68,57 & 65,62 & 24,89 & 0,00\% & Đạt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ở $c=10$, các lượt trong bảng đạt tiêu chí audit được báo cáo.
+Đây là kết quả tại mức tải cụ thể, không suy rộng thành mọi tải đều đạt.
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu REST tại $c=50$ (khác môi trường). Nguồn: \cite{measurement}, mục 3.2.}
+\label{tab:rest-50}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{31mm}rrrrrY@{}}
+\toprule
+\rowcolor{black!8}
+Kịch bản & \shortstack{P1 OK\\RPS} & \shortstack{P2 OK\\RPS} & \shortstack{P1 p95\\(ms)} & \shortstack{P2 p95\\(ms)} & \shortstack{P2 lỗi\\ngoài dự kiến} & Audit P2 \\
+\midrule
+authenticated\_get & 420,64 & 1.670,80 & 215,98 & 45,28 & 0,00\% & Đạt \\
+read\_small & 308,44 & 1.245,50 & 302,01 & 58,18 & 0,00\% & Đạt \\
+read\_large & 300,59 & 1.387,98 & 322,14 & 52,43 & 0,00\% & Đạt \\
+history\_deep & 365,66 & 1.625,20 & 263,63 & 44,13 & 0,00\% & Đạt \\
+bid\_hot & 29,93 & 115,95 & 135,21 & 52,47 & 8,00\% & Có 503 \\
+bid\_many & 211,93 & 1.107,24 & 288,18 & 62,94 & 5,50\% & Có 503 \\
+create & 314,35 & 1.458,54 & 285,65 & 49,84 & 2,80\% & Có 503 \\
+delete & 422,13 & 1.500,28 & 217,20 & 49,83 & 2,40\% & Có 503 \\
+login & 30,97 & 138,13 & 2.783,32 & 401,71 & 61,30\% & Có 503 \\
+mixed & 296,12 & 1.342,27 & 305,89 & 54,86 & 0,00\% & Đạt \\
+deadline & 12,59 & 49,31 & 145,98 & 52,27 & 3,42\% & 503 / mã 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tổng hồi quy có \textbf{16/22 lượt REST đạt}, sáu lượt không đạt đều ở $c=50$:
+bid\_hot, bid\_many, create, delete, login có 503; deadline có 503 và mã 0.
+Các case thường đo 1.000 request/trial; deadline chạy 24 giây nên có số request lớn hơn.
+Không coi một lượt có 503 là đạt chỉ vì kiểm toán dữ liệu sau đó vẫn nhất quán.
+
+Hai ví dụ cho thấy cần tách throughput khỏi tỷ lệ phục vụ:
+\begin{itemize}
+\item \textbf{bid\_hot, $c=50$:} 108 request 201, 812 request 409 và 80 request 503;
+115,95 OK RPS khác 1.073,62 total RPS.
+\item \textbf{login, $c=50$:} 613/1.000 request bị 503; 356,94 total RPS đi cùng
+138,13 OK RPS. Total RPS cao không đồng nghĩa toàn bộ đăng nhập được phục vụ.
+\end{itemize}
+\sourcenote{Các con số trong mục này dẫn từ bảng REST của nguồn nhóm, mục 3.2~\cite{measurement}.}
+
+\section{Độ trễ mở và đóng phiên của scheduler}
+Scheduler được đánh giá tại 100 và 500 phiên. Độ trễ là thời điểm trạng thái mới được
+quan sát qua REST so với thời điểm dự kiến, không phải timestamp xử lý nội bộ.
+Cả hai quy mô không bỏ lỡ mở/đóng trong lượt được báo cáo~\cite{measurement}.
+
+\begin{table}[H]
+\centering
+\caption{Độ trễ mở/đóng phiên quan sát qua REST (ms). Nguồn: \cite{measurement}, mục 3.3.}
+\label{tab:scheduler}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}YYrrr@{}}
+\toprule
+\rowcolor{black!8}
+Quy mô & Pha & Open p95 & End p95 & End p99 \\
+\midrule
+100 phiên & P1 & 1.216,78 & 1.741,72 & 1.743,76 \\
+100 phiên & P2 & 1.041,91 & 1.504,96 & 1.517,74 \\
+500 phiên & P1 & 1.960,34 & 4.506,19 & 4.525,84 \\
+500 phiên & P2 & 2.228,71 & 4.285,48 & 4.297,43 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Với 500 phiên, Open p95 tăng từ 1.960,34 ms lên 2.228,71 ms, tức khoảng
+\textbf{13,69\%}. End p95 giảm từ 4.506,19 ms xuống 4.285,48 ms.
+Kết quả cho thấy chiều cải thiện và chiều bất lợi cùng tồn tại; chưa thể kết luận
+batch/worker giúp mọi chỉ số tốt hơn trong mọi điều kiện.
+
+\section{Kiểm thử tải mở rộng riêng Pha 2}
+Nguồn nhóm mục 4 gọi trực tiếp API :8080, dùng 1.000 request đo sau 200 warmup.
+Search dùng 2.000 phiên; hotspot dùng một phiên với 100 bidder; mixed dùng
+500 phiên/500 history. Số lần lặp riêng của bộ này chưa được nêu~\cite{measurement}.
+
+\begin{table}[H]
+\centering
+\caption{Tải mở rộng riêng Pha 2. Nguồn: \cite{measurement}, mục 4.}
+\label{tab:extended}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{19mm}rrrrrrrY@{}}
+\toprule
+\rowcolor{black!8}
+Bài thử & $c$ & \shortstack{Total\\RPS} & \shortstack{OK\\RPS} & \shortstack{p95 OK\\(ms)} & \shortstack{p99 OK\\(ms)} & 409 & \shortstack{Lỗi ngoài\\dự kiến} & Audit \\
+\midrule
+Tìm kiếm & 25 & 849,87 & 849,87 & 42,95 & 50,06 & 0,00\% & 0,00\% & Đạt \\
+Tìm kiếm & 48 & 1.149,71 & 1.149,71 & 61,62 & 72,58 & 0,00\% & 0,00\% & Đạt \\
+Tìm kiếm & 50 & 1.137,06 & 1.137,06 & 63,13 & 77,23 & 0,00\% & 0,00\% & Đạt \\
+Bid nóng & 48 & 892,01 & 99,91 & 63,32 & 65,77 & 88,80\% & 0,00\% & Đạt \\
+Bid nóng & 50 & 1.066,21 & 108,75 & 55,13 & 58,64 & 79,10\% & 10,70\% & Không đạt \\
+Bid nóng & 100 & 1.396,74 & 92,18 & 83,98 & 91,20 & 56,90\% & 36,50\% & Không đạt \\
+Hỗn hợp & 48 & 1.308,87 & 1.297,09 & 54,47 & 62,17 & 0,90\% & 0,00\% & Đạt \\
+Hỗn hợp & 50 & 1.271,42 & 1.256,16 & 59,74 & 70,18 & 1,20\% & 0,00\% & Đạt \\
+Hỗn hợp & 100 & 1.207,95 & 1.170,50 & 124,53 & 149,64 & 3,10\% & 0,00\% & Đạt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=.035cm,font=\small]
+\draw[->] (0,0)--(6.2,0);\draw[->] (0,0)--(0,130);
+\foreach \v in {0,40,80,120}{\draw (-.08,\v)--(0,\v) node[left]{\v};}
+\fill[black] (.5,0) rectangle (1.5,99.91);
+\fill[black!65] (2.5,0) rectangle (3.5,108.75);
+\fill[white,draw=black] (4.5,0) rectangle (5.5,92.18);
+\node[above] at (1,99.91){99,91};\node[above] at (3,108.75){108,75};\node[above] at (5,92.18){92,18};
+\node[below] at (1,0){$c=48$};\node[below] at (3,0){$c=50$};\node[below] at (5,0){$c=100$};
+\node[above,align=center] at (3,143){Bid nóng: bid thành công/giây};
+\end{tikzpicture}
+\hspace{6mm}
+\begin{tikzpicture}[x=1cm,y=.003cm,font=\small]
+\draw[->] (0,0)--(6.2,0);\draw[->] (0,0)--(0,1510);
+\foreach \v in {0,500,1000,1500}{\draw (-.08,\v)--(0,\v) node[left]{\v};}
+\fill[black] (.5,0) rectangle (1.5,1297.09);
+\fill[black!65] (2.5,0) rectangle (3.5,1256.16);
+\fill[white,draw=black] (4.5,0) rectangle (5.5,1170.50);
+\node[above] at (1,1297.09){1.297};\node[above] at (3,1256.16){1.256};\node[above] at (5,1170.50){1.170};
+\node[below] at (1,0){$c=48$};\node[below] at (3,0){$c=50$};\node[below] at (5,0){$c=100$};
+\node[above,align=center] at (3,1660){Tải hỗn hợp: request thành công/giây};
+\end{tikzpicture}
+\caption{Thông lượng thành công không tăng tuyến tính theo số request đồng thời. Nhãn mixed làm tròn; bảng giữ hai chữ số thập phân. Nguồn: \cite{measurement}, mục 4.}
+\end{figure}
+
+Bộ mở rộng có \textbf{7/9 lượt đạt}, hai lượt hotspot $c=50$ và $c=100$ không đạt.
+Ở $c=100$, hotspot có 364 request 503 và một lỗi kết nối trên 1.000 request:
+riêng 503 là 36,4\%, tổng lỗi ngoài dự kiến là 36,5\%; OK RPS còn 92,18.
+Tìm kiếm đạt 1.149,71 OK RPS tại $c=48$. Với tải hỗn hợp, từ $c=48$ lên $c=100$,
+OK RPS giảm 9,76\% và p95 tăng 2,29 lần~\cite{measurement}.
+
+\section{NFR, realtime và thử nghiệm chịu lỗi}
+NFR là yêu cầu phi chức năng (non-functional requirements). Chaos test là thử tạo
+sự cố có kiểm soát để quan sát phục hồi. Nguồn ngày 27/11 ghi NFR 4/4 và Chaos
+11/11 trong các kịch bản đã mô tả; các kết quả dưới đây được dẫn theo nguồn đó~\cite{measurement}.
+
+\begin{table}[H]
+\centering\caption{Các kết quả NFR được báo cáo.}\small
+\begin{tabularx}{\textwidth}{@{}P{27mm}YY@{}}
+\toprule\rowcolor{black!8} Nhóm & Kết quả & Ý nghĩa / giới hạn \\
+\midrule
+Phân quyền metric & Health 200; metrics/Prometheus: 401 ẩn danh, 403 USER, 200 ADMIN. & Đạt các mẫu kiểm tra phân quyền đã nêu. \\
+Admission & 150 login: 54 trả 200, 96 trả 503; mọi 503 có Retry-After. p95 từ chối 121,88 ms. & 64\% bị cắt tải; probe sau burst nhận 200 trong 25,42 ms. \\
+SSE/outbox & Một API mở 200/200 stream; \#201 trả 503. Nhận 5/5 sự kiện; ack-to-SSE p95 251,67 ms; send-to-SSE p95 309,04 ms. & Chỉ năm sự kiện, chưa đại diện độ trễ dài hạn hay SLO production. \\
+Nginx & SSE: 5 nhận, 2 từ chối; bid: 21 trả 200/14 trả 429; login: 11 trả 200/4 trả 429. & Phân biệt limit\_conn và rate limit, đồng thời tách khỏi 503 admission. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Dừng một API và kết nối lại SSE}
+Nhóm mở SSE qua Nginx, dừng backend-replica rồi thử đọc, tạo phiên và đặt giá.
+Báo cáo ghi 3/3 probe GET trả 200, SSE reconnect sang API còn sống, nhận sự kiện
+auction-changed và replica trở lại healthy. Kịch bản hỗ trợ kết luận chịu lỗi ở
+tầng API trong điều kiện đã thử, chưa chứng minh HA toàn hệ thống~\cite{measurement}.
+
+\subsection{Dừng worker và khôi phục phiên đến hạn}
+Nhóm tạo 30 phiên, một nửa có bid, dừng worker quanh thời điểm kết thúc rồi chạy lại.
+Kết quả: 15/15 ENDED, 15/15 FAILED, missedEnd=0, corrupt=0; hai bid sau hạn nhận 409.
+Tổng 11/11 bước Chaos gồm precheck, kiểm tra API replica và worker~\cite{measurement}.
+
+Không có thời gian phục hồi RTO đã đo, bằng chứng lease đang được giữ ngay lúc kill,
+hoặc thử lỗi database/network trong hồ sơ này. PostgreSQL và Nginx vẫn là điểm tập trung;
+tăng API replica không tự loại bỏ các điểm này.
+
+\section{Giới hạn của phép so sánh và diễn giải}
+\begin{enumerate}
+\item \textbf{Khác môi trường và số lần lặp:} chưa thể quy tỷ số RPS/latency quan sát
+cho riêng kiến trúc. Chưa đo tổng hai API qua Nginx dưới ngân sách CPU/RAM tương đương.
+\item \textbf{Chưa khớp đầy đủ artefact với source:} cần lưu SHA hoặc archive đúng lần đo,
+cấu hình JVM/Docker, raw report từng trial, log và tiêu chí đạt.
+\item \textbf{Thiếu dữ liệu tài nguyên ghép cặp:} chưa có cặp CPU/RAM hoặc chuỗi DB wait P2
+để kết luận tiết kiệm tài nguyên hay loại bỏ hoàn toàn chờ khóa. Metric được expose
+không thay thế dữ liệu đo.
+\item \textbf{Phạm vi thử có giới hạn:} năm sự kiện SSE và các bước Chaos đã nêu chưa đủ
+để suy ra năng lực production, mọi tình huống sự cố hoặc cam kết thời gian phục hồi.
+\end{enumerate}
+\sourcenote{Các giới hạn được rút ra từ điều kiện đo và phạm vi bằng chứng thực có~\cite{measurement,baseline,validation}.}
+
+\chapter{Kết luận}
+\label{chap:conclusion}
+
+\section{Những kết quả đã đạt được}
+Từ một hệ thống đấu giá hoạt động với một backend và scheduler tuần tự, Pha 2 bổ sung
+cách ghi bid có điều kiện, tổ chức công việc nền có quyền sở hữu, tách nguồn lực
+API/worker và xây dựng chuỗi thông báo từ commit tới trình duyệt. Hệ thống vẫn giữ
+lõi nghiệp vụ nhất quán trên PostgreSQL, đồng thời có khả năng triển khai nhiều API
+và worker độc lập hơn~\cite{architecture,phase2,bidding,jobs,realtime}.
+
+Các đóng góp có thể nhóm thành ba phần:
+\begin{itemize}
+\item \textbf{Kiến trúc và xử lý:} CAS với transaction ngắn hơn ở đoạn giữ khóa;
+batch/SKIP LOCKED; lease/token; API replica; outbox/SSE và resync REST.
+\item \textbf{Sử dụng và vận hành:} tìm phiên/đặt giá rõ hơn, xử lý xung đột giữ input,
+mobile/accessibility; admission/rate limit; pool/queue/timeout hữu hạn và metric.
+\item \textbf{Hiểu và bàn giao:} hai snapshot KG, tour kiến trúc và hai launcher dashboard local.
+\end{itemize}
+
+Phân trang, tiền chính xác, xác thực, quyền và các luồng nghiệp vụ nền tảng được kế thừa
+từ Pha 1. Các đề xuất chưa triển khai không được tính thành phần đã bàn giao.
+
+\section{Kết luận từ kết quả đo}
+Trong hồ sơ được cung cấp, nhiều chỉ số quan sát của Pha 2 tốt hơn baseline;
+NFR 4/4 và Chaos 11/11 đạt trong phạm vi các bài thử đã mô tả. Đồng thời,
+\textbf{REST chỉ có 16/22 lượt đạt và tải mở rộng có 7/9 lượt đạt}; các lượt còn lại
+cho thấy giới hạn khi tải vượt sức chứa. Scheduler 500 phiên có Open p95 tăng,
+dù End p95 giảm~\cite{measurement}.
+
+Kết luận phù hợp là hệ thống đã có những cơ chế cải tiến cụ thể và bằng chứng kiểm chứng
+tương ứng ở các thời điểm khác nhau. Chưa có phép đo cặp cùng môi trường để định lượng
+riêng mức tăng tốc do kiến trúc. Các tỷ lệ thành công, lỗi, độ trễ và tài nguyên phải được
+đọc cùng nhau; total RPS hoặc một kết luận ``100\%'' không đại diện toàn bộ chất lượng.
+
+\section{Hướng cải tiến tiếp theo}
+Thứ tự khuyến nghị là hoàn thiện tính tái lập và độ đúng trước, rồi mới tối ưu dựa trên
+điểm nghẽn đo được. Các mục sau là đề xuất, chưa tính vào phần triển khai Pha 2~\cite{proposal}.
+
+\begin{table}[H]
+\centering\caption{Các ưu tiên cải tiến tiếp theo.}\small
+\begin{tabularx}{\textwidth}{@{}P{30mm}YY@{}}
+\toprule\rowcolor{black!8} Ưu tiên & Hạng mục & Lý do \\
+\midrule
+1. Tái lập và đúng đắn & Gắn raw artefact với SHA; đo lại P1/P2 cùng môi trường; thống nhất đồng hồ nghiệp vụ tại DB. & Có thể xác minh mức cải thiện và giảm khác biệt thời gian giữa các tiến trình. \\
+2. UX giao dịch mạng & Idempotency-Key lưu cùng transaction; tách rate limit GET/POST bid. & Retry an toàn khi kết quả commit chưa rõ và tránh đọc lịch sử chiếm hạn mức đặt giá. \\
+3. Vận hành & Giới hạn CPU/RAM container, tính tổng pool khi scale, HTTPS/header, CI/CD và dashboard quan sát. & Xác định ngân sách tài nguyên, kiểm chứng và vận hành nhất quán. \\
+4. Tối ưu có điều kiện & Bulk đường admin trước khi thu hẹp khóa; SSE theo nhóm vẫn cập nhật danh sách; cache JWT giữ đúng thu hồi token. & Giảm chi phí nhưng bảo toàn hợp đồng nghiệp vụ và xác thực. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+HttpOnly Cookie cần thiết kế CSRF và vòng đời token. Soft-close/anti-sniping,
+tức tự gia hạn gần cuối để hạn chế đặt giá sát giờ, là thay đổi luật đấu giá và phải
+được quyết định, kiểm thử riêng. Chưa cần chuyển sang microservices hoặc thêm message
+broker chỉ để đổi tên kiến trúc; lựa chọn đó cần dựa trên nhu cầu tách miền, khả năng
+vận hành và số liệu tải thực tế của nhóm.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo và phạm vi đối chiếu}
+\begin{thebibliography}{99}
+\small
+\bibitem{measurement} Nhóm KTPM. \textit{Báo cáo Tổng hợp Đánh giá, Kiểm chứng và Cải tiến
+Hệ thống KTPM (Pha 2)}, 27/11/2026.
+\href{https://docs.google.com/document/d/19dRs7Hx4PcSHsu-2UmxfqZdUZ0UGN224505hsnaykKo/edit?tab=t.0}{Google Docs do nhóm cung cấp}.
+Đã đọc toàn bộ tab t.0, mục 1--7, đủ 7 bảng và giá trị dropdown; đối chiếu bản xuất PDF
+11 trang, xem trực quan bảng ở trang 5--6. Các số đo mới hơn dẫn theo nguồn này,
+không phải phép đo độc lập khi biên soạn.
+
+\bibitem{baseline} Repository KTPM, baseline
+\code{ce88e588b2b374e7ecd1bf3a179a6ed9bfa10eb8}.
+\path{reports/kaggle-p1-60e076a7/BAO_CAO_PHA1.md} đọc toàn văn; \path{summary.json}
+đọc phần môi trường/audit và mẫu trial để đối chiếu, không tuyên bố đọc thủ công mọi dòng.
+Đã đối chiếu source baseline của bid, scheduler, Store, schema, Nginx và Compose qua Git.
+
+\bibitem{architecture} Repository KTPM, Pha 2
+\code{fc481294dc4d8047504bdfad0ff54f64662c6cf6}.
+\path{docs/KIEN_TRUC.md}, \path{docs/KIEN_TRUC_BACKEND.md},
+\path{docs/KIEN_TRUC_FRONTEND.md} đọc toàn văn; đối chiếu manifest và cấu trúc source.
+
+\bibitem{phase2} \path{docs/PHA_2.md}, đọc toàn văn mục 1--6; đối chiếu
+\path{docker-compose.yml}, profile API/worker và cấu hình mặc định.
+
+\bibitem{bidding} \path{BiddingService.java:22-58}, \path{JpaAuctionStore.java:34-80},
+\path{BidRepository.java:8-20}, cùng luật domain và UnitOfWork. Đọc source hiện tại,
+đối chiếu đường bid baseline. Tên file rút gọn nằm dưới
+\path{backend/src/main/java/com/ktpm/} với package tương ứng.
+
+\bibitem{jobs} \path{AuctionJobQueue.java:18-53}, \path{AuctionScheduler.java:28-96},
+\path{AuctionLifecycleService.java:25-44}. Đọc toàn bộ các file và scheduler baseline.
+
+\bibitem{realtime} \path{V2__phase_two.sql}, \path{OutboxRelay.java},
+\path{PostgresEventListener.java}, \path{AuctionEventHub.java},
+\path{frontend/src/lib/realtime.tsx}. Đọc toàn bộ migration và các file pipeline này.
+
+\bibitem{config} \path{RequestAdmissionFilter.java}, \path{SecurityConfig.java},
+\path{PostgresMetrics.java}, \path{BidContentionMetrics.java},
+\path{application*.yml}, \path{frontend/nginx.conf.template}. Đọc source/cấu hình liên quan;
+không đo lại metric trong lần biên soạn.
+
+\bibitem{ux} \path{docs/UI_DESIGN.md} đọc toàn văn. ExplorePage, AuctionPage, components,
+styles và ca UX/E2E đọc các đoạn liên quan; đối chiếu log UX 27/10 và metadata
+\path{ui-refresh-results.json}. Chưa có log full-suite 41 test để xác minh độc lập
+con số trong tài liệu UX; không dùng kết quả E2E riêng lẻ đại diện toàn suite.
+
+\bibitem{kg} \path{.ua/ANALYSIS.md}, metadata/validation và cấu trúc hai snapshot KG;
+\path{Mo-KG-Pha-1.cmd}, \path{Mo-KG-Pha-2.cmd}, \path{scripts/start-kg-dashboard.ps1}
+và \path{docs/KHOI_DONG_KG.md}. Đọc báo cáo, cấu trúc và source launcher;
+launcher bổ sung local ngày 06/12/2026 chưa thuộc SHA Pha 2 nói trên.
+
+\bibitem{validation} \path{reports/phase-two/VALIDATION.md}, đọc toàn văn hồ sơ ngày
+19/10/2026. Các test được dẫn là kết quả lịch sử, không phải lượt chạy khi viết báo cáo này.
+
+\bibitem{proposal} \path{DE_XUAT_CAI_TIEN_HE_THONG.md}, đọc toàn bộ 113 dòng/10 đề xuất;
+đối chiếu các thành phần source liên quan để tách phần đề xuất khỏi phần đã triển khai.
+Không phải audit thủ công toàn bộ mọi dòng trong repository.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,7954 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "ce88e588b2b374e7ecd1bf3a179a6ed9bfa10eb8",
+  "generatedAt": "2026-10-16T04:20:56.629Z",
+  "files": {
+    ".dockerignore": {
+      "filePath": ".dockerignore",
+      "contentHash": "cbcae88f6bd5683025b9087469857032f2e13c779c1c4cac3d614e114fe30778",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": false
+    },
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "f379e65648234bb912c92030a57a89e6e15ca0f9878e91852fc07ea34f8bce3d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    ".gitattributes": {
+      "filePath": ".gitattributes",
+      "contentHash": "aac28dfe0858775583b56aafdeb8d55bcb0e3b5b3ee61ff7823db7552e05bd82",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "Dockerfile": {
+      "filePath": "Dockerfile",
+      "contentHash": "15fcddaa03645a831b06ec647040ff2b5afa12dd09bd1fcd6bf1c0795dc715d9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "0b9a4cce5661a3959be117517cb426d04178d49d7bb81406f6c053fc87e55481",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 238,
+      "hasStructuralAnalysis": false
+    },
+    "backend/.mvn/wrapper/maven-wrapper.properties": {
+      "filePath": "backend/.mvn/wrapper/maven-wrapper.properties",
+      "contentHash": "c1a1f39f1a4ea61a1ef9fdd70314c31a7d42c02c933bb9f075c39ec74755bc8d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "backend/mvnw": {
+      "filePath": "backend/mvnw",
+      "contentHash": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 296,
+      "hasStructuralAnalysis": false
+    },
+    "backend/mvnw.cmd": {
+      "filePath": "backend/mvnw.cmd",
+      "contentHash": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 190,
+      "hasStructuralAnalysis": false
+    },
+    "backend/pom.xml": {
+      "filePath": "backend/pom.xml",
+      "contentHash": "514206a042dd52dff55a20f46ed8eec973f69ed72499d9ceb3c9ab2e1bad78f3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 137,
+      "hasStructuralAnalysis": false
+    },
+    "backend/src/main/java/com/ktpm/KtpmApplication.java": {
+      "filePath": "backend/src/main/java/com/ktpm/KtpmApplication.java",
+      "contentHash": "f81b2b6a32265928f76b7ee045426ddc73223bedefb35059780a12b8053545f7",
+      "functions": [
+        {
+          "name": "main",
+          "params": [
+            "args"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "KtpmApplication",
+          "methods": [
+            "main"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.springframework.boot.SpringApplication",
+          "specifiers": [
+            "SpringApplication"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.autoconfigure.SpringBootApplication",
+          "specifiers": [
+            "SpringBootApplication"
+          ]
+        },
+        {
+          "source": "org.springframework.scheduling.annotation.EnableScheduling",
+          "specifiers": [
+            "EnableScheduling"
+          ]
+        }
+      ],
+      "exports": [
+        "main",
+        "KtpmApplication"
+      ],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/admin/api/AdminController.java": {
+      "filePath": "backend/src/main/java/com/ktpm/admin/api/AdminController.java",
+      "contentHash": "669d8e539d105683efd5abbda4e9dc6103fa4724f54c2bacac7a27751bc52869",
+      "functions": [
+        {
+          "name": "users",
+          "params": [
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<Profile>",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "deleteUser",
+          "params": [
+            "id"
+          ],
+          "returnType": "ResponseEntity<Void>",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "auctions",
+          "params": [
+            "status",
+            "search",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<AuctionResponse>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "deleteAuction",
+          "params": [
+            "id"
+          ],
+          "returnType": "ResponseEntity<Void>",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminController",
+          "methods": [
+            "users",
+            "deleteUser",
+            "auctions",
+            "deleteAuction"
+          ],
+          "properties": [
+            "admin",
+            "auctions"
+          ],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.admin.application.AdminService",
+          "specifiers": [
+            "AdminService"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.application.AuctionModels.AuctionResponse",
+          "specifiers": [
+            "AuctionResponse"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.application.AuctionService",
+          "specifiers": [
+            "AuctionService"
+          ]
+        },
+        {
+          "source": "com.ktpm.auth.infrastructure.CurrentUser",
+          "specifiers": [
+            "CurrentUser"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.Pages",
+          "specifiers": [
+            "Pages"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.application.UserDtos.Profile",
+          "specifiers": [
+            "Profile"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.http",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.security.access.prepost.PreAuthorize",
+          "specifiers": [
+            "PreAuthorize"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "users",
+        "deleteUser",
+        "auctions",
+        "deleteAuction",
+        "AdminController"
+      ],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/admin/application/AdminService.java": {
+      "filePath": "backend/src/main/java/com/ktpm/admin/application/AdminService.java",
+      "contentHash": "dbdcdec95dfc42c9a390d8d87f206821cf1967fca3bb9d554e26185657150274",
+      "functions": [
+        {
+          "name": "users",
+          "params": [
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<Profile>",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "deleteAuction",
+          "params": [
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "deleteUser",
+          "params": [
+            "admin",
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 38
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminService",
+          "methods": [
+            "users",
+            "deleteAuction",
+            "deleteUser"
+          ],
+          "properties": [
+            "users",
+            "auctions",
+            "bids",
+            "maintenance",
+            "work"
+          ],
+          "exported": true,
+          "lineCount": 61
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.bidding.domain.BidStore",
+          "specifiers": [
+            "BidStore"
+          ]
+        },
+        {
+          "source": "com.ktpm.common",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.application.UserDtos.Profile",
+          "specifiers": [
+            "Profile"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain.UserStore",
+          "specifiers": [
+            "UserStore"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        }
+      ],
+      "exports": [
+        "users",
+        "deleteAuction",
+        "deleteUser",
+        "AdminService"
+      ],
+      "totalLines": 72,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/api/AuctionController.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/api/AuctionController.java",
+      "contentHash": "8598d8420334869be810ddaa4360cf3b8bd418613738a28ef3f21ed3bfa53060",
+      "functions": [
+        {
+          "name": "create",
+          "params": [
+            "r"
+          ],
+          "returnType": "ResponseEntity<com.ktpm.auction.application.AuctionModels.AuctionResponse>",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "list",
+          "params": [
+            "status",
+            "search",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<com.ktpm.auction.application.AuctionModels.AuctionResponse>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "mine",
+          "params": [
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<com.ktpm.auction.application.AuctionModels.AuctionResponse>",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "get",
+          "params": [
+            "id"
+          ],
+          "returnType": "com.ktpm.auction.application.AuctionModels.AuctionResponse",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "delete",
+          "params": [
+            "id"
+          ],
+          "returnType": "ResponseEntity<Void>",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuctionController",
+          "methods": [
+            "create",
+            "list",
+            "mine",
+            "get",
+            "delete"
+          ],
+          "properties": [
+            "auctions"
+          ],
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.application.AuctionService",
+          "specifiers": [
+            "AuctionService"
+          ]
+        },
+        {
+          "source": "com.ktpm.auth.infrastructure.CurrentUser",
+          "specifiers": [
+            "CurrentUser"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.Pages",
+          "specifiers": [
+            "Pages"
+          ]
+        },
+        {
+          "source": "jakarta.validation.Valid",
+          "specifiers": [
+            "Valid"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.http",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "create",
+        "list",
+        "mine",
+        "get",
+        "delete",
+        "AuctionController"
+      ],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/api/AuctionDtos.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/api/AuctionDtos.java",
+      "contentHash": "2a1d6aebc1327a6103b280ad474d68139b830731f492b006beba8802711fb959",
+      "functions": [
+        {
+          "name": "AuctionDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuctionDtos",
+          "methods": [
+            "AuctionDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.application.AuctionModels",
+          "specifiers": [
+            "AuctionModels"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        }
+      ],
+      "exports": [
+        "AuctionDtos"
+      ],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/application/AuctionLifecycleService.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/application/AuctionLifecycleService.java",
+      "contentHash": "356b041778cf78748cdd8326d18f5732f28e2c068744a30a61a7fe41ac1f4c5f",
+      "functions": [
+        {
+          "name": "advance",
+          "params": [
+            "id",
+            "now"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuctionLifecycleService",
+          "methods": [
+            "advance"
+          ],
+          "properties": [
+            "auctions",
+            "bidding",
+            "maintenance",
+            "store",
+            "work"
+          ],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.bidding.application.BiddingService",
+          "specifiers": [
+            "BiddingService"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.UnitOfWork",
+          "specifiers": [
+            "UnitOfWork"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        }
+      ],
+      "exports": [
+        "advance",
+        "AuctionLifecycleService"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/application/AuctionModels.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/application/AuctionModels.java",
+      "contentHash": "3a744d549c5fa3afaee32fd2fa99d3f7616afb198600415b190c8e3fde4027ac",
+      "functions": [
+        {
+          "name": "AuctionModels",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuctionModels",
+          "methods": [
+            "AuctionModels"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 51
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.domain.Auction",
+          "specifiers": [
+            "Auction"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        }
+      ],
+      "exports": [
+        "AuctionModels"
+      ],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/application/AuctionService.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/application/AuctionService.java",
+      "contentHash": "b0656a5378cd4e80fbd2c65c0c08e37e275cf7c7aaf8b8aac571a0b4a2168822",
+      "functions": [
+        {
+          "name": "create",
+          "params": [
+            "seller",
+            "r"
+          ],
+          "returnType": "AuctionResponse",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "lock",
+          "params": [
+            "id"
+          ],
+          "returnType": "Auction",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "get",
+          "params": [
+            "id"
+          ],
+          "returnType": "AuctionResponse",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "mine",
+          "params": [
+            "seller",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<AuctionResponse>",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "list",
+          "params": [
+            "status",
+            "search",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<AuctionResponse>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "delete",
+          "params": [
+            "seller",
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "due",
+          "params": [
+            "now"
+          ],
+          "returnType": "List<Long>",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuctionService",
+          "methods": [
+            "create",
+            "lock",
+            "get",
+            "mine",
+            "list",
+            "delete",
+            "due"
+          ],
+          "properties": [
+            "auctions",
+            "users",
+            "maintenance",
+            "work"
+          ],
+          "exported": true,
+          "lineCount": 74
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.application.AuctionModels",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.common",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.application.UserService",
+          "specifiers": [
+            "UserService"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        }
+      ],
+      "exports": [
+        "create",
+        "lock",
+        "get",
+        "mine",
+        "list",
+        "delete",
+        "due",
+        "AuctionService"
+      ],
+      "totalLines": 85,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/domain/Auction.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/domain/Auction.java",
+      "contentHash": "84d58a25508432447dc2045b7e84ecc2a0b1875a2dc64bdd92dd1de6efe2892e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Auction",
+          "methods": [],
+          "properties": [
+            "sellerId",
+            "name",
+            "description",
+            "condition",
+            "imageUrl",
+            "startingPrice",
+            "currentPrice",
+            "finalPrice",
+            "minimumBidStep",
+            "startingTime",
+            "endingTime",
+            "status",
+            "winnerUserId",
+            "winningBidId"
+          ],
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.BaseModel",
+          "specifiers": [
+            "BaseModel"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        }
+      ],
+      "exports": [
+        "Auction"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/domain/AuctionRules.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/domain/AuctionRules.java",
+      "contentHash": "152328b68137fa72df5e5e31888ee6d56a8d3316d0b92c0692e31e5bd310c31a",
+      "functions": [
+        {
+          "name": "AuctionRules",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "validateCreate",
+          "params": [
+            "starting",
+            "step",
+            "start",
+            "end"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "minimum",
+          "params": [
+            "a"
+          ],
+          "returnType": "BigDecimal",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "canBid",
+          "params": [
+            "a",
+            "userId",
+            "amount",
+            "now"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuctionRules",
+          "methods": [
+            "AuctionRules",
+            "validateCreate",
+            "minimum",
+            "canBid"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        }
+      ],
+      "exports": [
+        "validateCreate",
+        "minimum",
+        "canBid",
+        "AuctionRules"
+      ],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/domain/AuctionStore.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/domain/AuctionStore.java",
+      "contentHash": "6c295057ee1dd9f7c63d94a404e9d7e7bb28c151f42f99d66e1ee63fa04043da",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AuctionStore",
+          "methods": [
+            "findById",
+            "lockById",
+            "saveAndFlush",
+            "delete",
+            "existsById",
+            "mine",
+            "list",
+            "findDue"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.Pages",
+          "specifiers": [
+            "Pages"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "AuctionStore"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/domain/MaintenanceGate.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/domain/MaintenanceGate.java",
+      "contentHash": "abe890125523c0aae7ae15d0c52663bf59c1fdeb0138971296b024c02494c3f9",
+      "functions": [],
+      "classes": [
+        {
+          "name": "MaintenanceGate",
+          "methods": [
+            "shared",
+            "exclusive"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "MaintenanceGate"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/infrastructure/AuctionEntity.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/infrastructure/AuctionEntity.java",
+      "contentHash": "726440361e08d94664de401f81535b7abd3b91c33da5a32f33309bdd864d3d25",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AuctionEntity",
+          "methods": [],
+          "properties": [
+            "sellerId",
+            "name",
+            "description",
+            "condition",
+            "imageUrl",
+            "startingPrice",
+            "currentPrice",
+            "finalPrice",
+            "minimumBidStep",
+            "startingTime",
+            "endingTime",
+            "status",
+            "winnerUserId",
+            "winningBidId"
+          ],
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.infrastructure.BaseEntity",
+          "specifiers": [
+            "BaseEntity"
+          ]
+        },
+        {
+          "source": "jakarta.persistence",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        }
+      ],
+      "exports": [
+        "AuctionEntity"
+      ],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/infrastructure/AuctionRepository.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/infrastructure/AuctionRepository.java",
+      "contentHash": "b695f2b49c38b5f379bf060c7fddf715d482607f400483eb39dde7b69ca0e167",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AuctionRepository",
+          "methods": [
+            "lockById",
+            "findBySellerId",
+            "findDue"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.persistence.LockModeType",
+          "specifiers": [
+            "LockModeType"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.data.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.data.repository.query.Param",
+          "specifiers": [
+            "Param"
+          ]
+        }
+      ],
+      "exports": [
+        "AuctionRepository"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/infrastructure/AuctionScheduler.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/infrastructure/AuctionScheduler.java",
+      "contentHash": "ad0cdae8e1a0639330bac96ed4f53c223c92f9878cb865d9cc5a18f094040f44",
+      "functions": [
+        {
+          "name": "recover",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "tick",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuctionScheduler",
+          "methods": [
+            "recover",
+            "tick"
+          ],
+          "properties": [
+            "log",
+            "auctions",
+            "lifecycle"
+          ],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.application.AuctionLifecycleService",
+          "specifiers": [
+            "AuctionLifecycleService"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.application.AuctionService",
+          "specifiers": [
+            "AuctionService"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.slf4j",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty",
+          "specifiers": [
+            "ConditionalOnProperty"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.context.event.ApplicationReadyEvent",
+          "specifiers": [
+            "ApplicationReadyEvent"
+          ]
+        },
+        {
+          "source": "org.springframework.context.event.EventListener",
+          "specifiers": [
+            "EventListener"
+          ]
+        },
+        {
+          "source": "org.springframework.scheduling.annotation.Scheduled",
+          "specifiers": [
+            "Scheduled"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        }
+      ],
+      "exports": [
+        "recover",
+        "tick",
+        "AuctionScheduler"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/infrastructure/JpaAuctionStore.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/infrastructure/JpaAuctionStore.java",
+      "contentHash": "54f6c72257e53b756911551902ecebff961e88cf0bc13a447f5da6c7283b69e0",
+      "functions": [
+        {
+          "name": "model",
+          "params": [
+            "e"
+          ],
+          "returnType": "Auction",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "findById",
+          "params": [
+            "id"
+          ],
+          "returnType": "Optional<Auction>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "lockById",
+          "params": [
+            "id"
+          ],
+          "returnType": "Optional<Auction>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "saveAndFlush",
+          "params": [
+            "a"
+          ],
+          "returnType": "Auction",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "delete",
+          "params": [
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "existsById",
+          "params": [
+            "id"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "mine",
+          "params": [
+            "seller",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<Auction>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "findDue",
+          "params": [
+            "now"
+          ],
+          "returnType": "List<Long>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "list",
+          "params": [
+            "status",
+            "search",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<Auction>",
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [
+        {
+          "name": "JpaAuctionStore",
+          "methods": [
+            "model",
+            "findById",
+            "lockById",
+            "saveAndFlush",
+            "delete",
+            "existsById",
+            "mine",
+            "findDue",
+            "list"
+          ],
+          "properties": [
+            "repo"
+          ],
+          "exported": true,
+          "lineCount": 62
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.common",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.infrastructure",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.criteria.Predicate",
+          "specifiers": [
+            "Predicate"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Repository",
+          "specifiers": [
+            "Repository"
+          ]
+        }
+      ],
+      "exports": [
+        "findById",
+        "lockById",
+        "saveAndFlush",
+        "delete",
+        "existsById",
+        "mine",
+        "findDue",
+        "list",
+        "JpaAuctionStore"
+      ],
+      "totalLines": 74,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auction/infrastructure/MaintenanceLock.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auction/infrastructure/MaintenanceLock.java",
+      "contentHash": "50436ee18650b13842d095779a7899b81fb11129ecab873b9823d67371218377",
+      "functions": [
+        {
+          "name": "shared",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "exclusive",
+          "params": [],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "MaintenanceLock",
+          "methods": [
+            "shared",
+            "exclusive"
+          ],
+          "properties": [
+            "jdbc"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.domain.MaintenanceGate",
+          "specifiers": [
+            "MaintenanceGate"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.jdbc.core.JdbcTemplate",
+          "specifiers": [
+            "JdbcTemplate"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction.annotation",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "shared",
+        "exclusive",
+        "MaintenanceLock"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/api/AuthController.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/api/AuthController.java",
+      "contentHash": "91123d428adc477afa2ea32a61bd79bb59ccfc0a3460d0ed00833fc544cc9f17",
+      "functions": [
+        {
+          "name": "me",
+          "params": [],
+          "returnType": "Profile",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "register",
+          "params": [
+            "r"
+          ],
+          "returnType": "ResponseEntity<Profile>",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "login",
+          "params": [
+            "r"
+          ],
+          "returnType": "com.ktpm.auth.application.AuthModels.Token",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "logout",
+          "params": [],
+          "returnType": "ResponseEntity<Void>",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthController",
+          "methods": [
+            "me",
+            "register",
+            "login",
+            "logout"
+          ],
+          "properties": [
+            "auth",
+            "users"
+          ],
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auth.application.AuthService",
+          "specifiers": [
+            "AuthService"
+          ]
+        },
+        {
+          "source": "com.ktpm.auth.infrastructure.CurrentUser",
+          "specifiers": [
+            "CurrentUser"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.application.UserDtos.Profile",
+          "specifiers": [
+            "Profile"
+          ]
+        },
+        {
+          "source": "jakarta.validation.Valid",
+          "specifiers": [
+            "Valid"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.http",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "me",
+        "register",
+        "login",
+        "logout",
+        "AuthController"
+      ],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/api/AuthDtos.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/api/AuthDtos.java",
+      "contentHash": "8e845c5d4329586a6795beaf0131a051ba48e5edfb400c4921ded15bf0c29ca6",
+      "functions": [
+        {
+          "name": "AuthDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthDtos",
+          "methods": [
+            "AuthDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auth.application.AuthModels",
+          "specifiers": [
+            "AuthModels"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthDtos"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/application/AuthModels.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/application/AuthModels.java",
+      "contentHash": "794f903d6310f877740f283f706245e69f9e3f427829de3c32860b4a1ab6974b",
+      "functions": [
+        {
+          "name": "AuthModels",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthModels",
+          "methods": [
+            "AuthModels"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "AuthModels"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/application/AuthService.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/application/AuthService.java",
+      "contentHash": "b3d7d9dd80cb73d4acb2f523a80817d0dbd8304344bb876aa1083d087658a191",
+      "functions": [
+        {
+          "name": "register",
+          "params": [
+            "r"
+          ],
+          "returnType": "Profile",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "login",
+          "params": [
+            "r"
+          ],
+          "returnType": "Token",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "logout",
+          "params": [
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthService",
+          "methods": [
+            "register",
+            "login",
+            "logout"
+          ],
+          "properties": [
+            "users",
+            "passwords",
+            "tokens",
+            "work"
+          ],
+          "exported": true,
+          "lineCount": 47
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auth.application.AuthModels",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.common",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.application.UserDtos.Profile",
+          "specifiers": [
+            "Profile"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.util.Locale",
+          "specifiers": [
+            "Locale"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        }
+      ],
+      "exports": [
+        "register",
+        "login",
+        "logout",
+        "AuthService"
+      ],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/application/AuthTokens.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/application/AuthTokens.java",
+      "contentHash": "a4cefee353de8f3e79f9172cb2abc9969428f598449cda4e19d8067b1c634768",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AuthTokens",
+          "methods": [
+            "issue",
+            "ttlSeconds"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.user.domain.User",
+          "specifiers": [
+            "User"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthTokens"
+      ],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/application/Passwords.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/application/Passwords.java",
+      "contentHash": "97bac506f25b040c57c9dc08b5e3a8edfd43edbc347170fe52304e973e11f40d",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Passwords",
+          "methods": [
+            "encode",
+            "matches"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "Passwords"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/infrastructure/BcryptPasswords.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/infrastructure/BcryptPasswords.java",
+      "contentHash": "71e95781c227c2a3a31df011d47be841cded5fa24d64cadd0b1a43b13ec35853",
+      "functions": [
+        {
+          "name": "encode",
+          "params": [
+            "raw"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "matches",
+          "params": [
+            "raw",
+            "encoded"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "BcryptPasswords",
+          "methods": [
+            "encode",
+            "matches"
+          ],
+          "properties": [
+            "encoder"
+          ],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auth.application.Passwords",
+          "specifiers": [
+            "Passwords"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.security.crypto.password.PasswordEncoder",
+          "specifiers": [
+            "PasswordEncoder"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        }
+      ],
+      "exports": [
+        "encode",
+        "matches",
+        "BcryptPasswords"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/infrastructure/CurrentUser.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/infrastructure/CurrentUser.java",
+      "contentHash": "de97b64241d119d7186cda84cb9e8d17e0721c9467f3f8c5812bd8202c5f5c19",
+      "functions": [
+        {
+          "name": "get",
+          "params": [],
+          "returnType": "CurrentUser",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "CurrentUser",
+          "methods": [
+            "get"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.context.SecurityContextHolder",
+          "specifiers": [
+            "SecurityContextHolder"
+          ]
+        }
+      ],
+      "exports": [
+        "get",
+        "CurrentUser"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/infrastructure/CustomUserDetailsService.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/infrastructure/CustomUserDetailsService.java",
+      "contentHash": "bef75ae944ccd057e1164cf7e291895ce685288a5ac46c460fd215f07772ae54",
+      "functions": [
+        {
+          "name": "loadAccount",
+          "params": [
+            "login"
+          ],
+          "returnType": "User",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "loadUserByUsername",
+          "params": [
+            "login"
+          ],
+          "returnType": "UserDetails",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "CustomUserDetailsService",
+          "methods": [
+            "loadAccount",
+            "loadUserByUsername"
+          ],
+          "properties": [
+            "users"
+          ],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.user.domain.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain.UserStore",
+          "specifiers": [
+            "UserStore"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.userdetails",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        }
+      ],
+      "exports": [
+        "loadAccount",
+        "loadUserByUsername",
+        "CustomUserDetailsService"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/infrastructure/JwtAuthenticationFilter.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/infrastructure/JwtAuthenticationFilter.java",
+      "contentHash": "f0d3faddf73944aebe9902f4a36f604056301522b91cb7eb6cc09978a48916fe",
+      "functions": [
+        {
+          "name": "doFilterInternal",
+          "params": [
+            "request",
+            "response",
+            "chain"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 31
+        }
+      ],
+      "classes": [
+        {
+          "name": "JwtAuthenticationFilter",
+          "methods": [
+            "doFilterInternal"
+          ],
+          "properties": [
+            "jwt",
+            "users",
+            "json"
+          ],
+          "exported": true,
+          "lineCount": 39
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.fasterxml.jackson.databind.ObjectMapper",
+          "specifiers": [
+            "ObjectMapper"
+          ]
+        },
+        {
+          "source": "com.ktpm.auth.application",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.ApiExceptionHandler",
+          "specifiers": [
+            "ApiExceptionHandler"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain.UserStore",
+          "specifiers": [
+            "UserStore"
+          ]
+        },
+        {
+          "source": "io.jsonwebtoken.Claims",
+          "specifiers": [
+            "Claims"
+          ]
+        },
+        {
+          "source": "jakarta.servlet",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "jakarta.servlet.http",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.io.IOException",
+          "specifiers": [
+            "IOException"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        },
+        {
+          "source": "org.springframework.security.authentication.UsernamePasswordAuthenticationToken",
+          "specifiers": [
+            "UsernamePasswordAuthenticationToken"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.authority.SimpleGrantedAuthority",
+          "specifiers": [
+            "SimpleGrantedAuthority"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.context.SecurityContextHolder",
+          "specifiers": [
+            "SecurityContextHolder"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        },
+        {
+          "source": "org.springframework.web.filter.OncePerRequestFilter",
+          "specifiers": [
+            "OncePerRequestFilter"
+          ]
+        }
+      ],
+      "exports": [
+        "JwtAuthenticationFilter"
+      ],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/infrastructure/JwtService.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/infrastructure/JwtService.java",
+      "contentHash": "f182dc1b545926d36aa068ab5763807e0a1e119b0208da9ad6508c6880a9c782",
+      "functions": [
+        {
+          "name": "JwtService",
+          "params": [
+            "secret",
+            "ttl"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "issue",
+          "params": [
+            "u"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "parse",
+          "params": [
+            "token"
+          ],
+          "returnType": "Claims",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "ttlSeconds",
+          "params": [],
+          "returnType": "long",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "JwtService",
+          "methods": [
+            "JwtService",
+            "issue",
+            "parse",
+            "ttlSeconds"
+          ],
+          "properties": [
+            "key",
+            "ttl"
+          ],
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auth.application.AuthTokens",
+          "specifiers": [
+            "AuthTokens"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "io.jsonwebtoken",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "io.jsonwebtoken.security.Keys",
+          "specifiers": [
+            "Keys"
+          ]
+        },
+        {
+          "source": "java.nio.charset.StandardCharsets",
+          "specifiers": [
+            "StandardCharsets"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "java.util.Date",
+          "specifiers": [
+            "Date"
+          ]
+        },
+        {
+          "source": "javax.crypto.SecretKey",
+          "specifiers": [
+            "SecretKey"
+          ]
+        },
+        {
+          "source": "org.springframework.beans.factory.annotation.Value",
+          "specifiers": [
+            "Value"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        }
+      ],
+      "exports": [
+        "JwtService",
+        "issue",
+        "parse",
+        "ttlSeconds",
+        "JwtService"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/auth/infrastructure/SecurityConfig.java": {
+      "filePath": "backend/src/main/java/com/ktpm/auth/infrastructure/SecurityConfig.java",
+      "contentHash": "8f783e40bd63a719cbffa9f4fb51c1d1225c3334de01b3f35cd152afd3b02c48",
+      "functions": [
+        {
+          "name": "passwordEncoder",
+          "params": [],
+          "returnType": "PasswordEncoder",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "noServletRegistration",
+          "params": [
+            "f"
+          ],
+          "returnType": "FilterRegistrationBean<JwtAuthenticationFilter>",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "chain",
+          "params": [
+            "http",
+            "jwt",
+            "json"
+          ],
+          "returnType": "SecurityFilterChain",
+          "exported": false,
+          "lineCount": 36
+        },
+        {
+          "name": "write",
+          "params": [
+            "json",
+            "r",
+            "s",
+            "status",
+            "message"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "cors",
+          "params": [
+            "origins"
+          ],
+          "returnType": "CorsConfigurationSource",
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "SecurityConfig",
+          "methods": [
+            "passwordEncoder",
+            "noServletRegistration",
+            "chain",
+            "write",
+            "cors"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 76
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.fasterxml.jackson.databind.ObjectMapper",
+          "specifiers": [
+            "ObjectMapper"
+          ]
+        },
+        {
+          "source": "com.ktpm.auth.application",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.ApiExceptionHandler",
+          "specifiers": [
+            "ApiExceptionHandler"
+          ]
+        },
+        {
+          "source": "jakarta.servlet.http",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.beans.factory.annotation.Value",
+          "specifiers": [
+            "Value"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.web.servlet.FilterRegistrationBean",
+          "specifiers": [
+            "FilterRegistrationBean"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.http",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity",
+          "specifiers": [
+            "EnableMethodSecurity"
+          ]
+        },
+        {
+          "source": "org.springframework.security.config.annotation.web.builders.HttpSecurity",
+          "specifiers": [
+            "HttpSecurity"
+          ]
+        },
+        {
+          "source": "org.springframework.security.config.http.SessionCreationPolicy",
+          "specifiers": [
+            "SessionCreationPolicy"
+          ]
+        },
+        {
+          "source": "org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder",
+          "specifiers": [
+            "BCryptPasswordEncoder"
+          ]
+        },
+        {
+          "source": "org.springframework.security.crypto.password.PasswordEncoder",
+          "specifiers": [
+            "PasswordEncoder"
+          ]
+        },
+        {
+          "source": "org.springframework.security.web",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter",
+          "specifiers": [
+            "UsernamePasswordAuthenticationFilter"
+          ]
+        },
+        {
+          "source": "org.springframework.web.cors",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "SecurityConfig"
+      ],
+      "totalLines": 97,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/bidding/api/BiddingController.java": {
+      "filePath": "backend/src/main/java/com/ktpm/bidding/api/BiddingController.java",
+      "contentHash": "e8275113cc17cf7f28595f3035a41cdfc03ae0ac7093a5b7a333af524146c996",
+      "functions": [
+        {
+          "name": "bid",
+          "params": [
+            "id",
+            "r"
+          ],
+          "returnType": "ResponseEntity<com.ktpm.bidding.application.BiddingModels.BidResponse>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "history",
+          "params": [
+            "id",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<com.ktpm.bidding.application.BiddingModels.BidResponse>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "mine",
+          "params": [
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<com.ktpm.bidding.application.BiddingModels.BidResponse>",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "BiddingController",
+          "methods": [
+            "bid",
+            "history",
+            "mine"
+          ],
+          "properties": [
+            "bidding"
+          ],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auth.infrastructure.CurrentUser",
+          "specifiers": [
+            "CurrentUser"
+          ]
+        },
+        {
+          "source": "com.ktpm.bidding.application.BiddingService",
+          "specifiers": [
+            "BiddingService"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.Pages",
+          "specifiers": [
+            "Pages"
+          ]
+        },
+        {
+          "source": "jakarta.validation.Valid",
+          "specifiers": [
+            "Valid"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.http",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "bid",
+        "history",
+        "mine",
+        "BiddingController"
+      ],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/bidding/api/BiddingDtos.java": {
+      "filePath": "backend/src/main/java/com/ktpm/bidding/api/BiddingDtos.java",
+      "contentHash": "c17ad36fc2beea71c3a41fb49e110b6c8597039da55fb189a0b6f9f4d8ff085e",
+      "functions": [
+        {
+          "name": "BiddingDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "BiddingDtos",
+          "methods": [
+            "BiddingDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.bidding.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        }
+      ],
+      "exports": [
+        "BiddingDtos"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/bidding/application/BiddingModels.java": {
+      "filePath": "backend/src/main/java/com/ktpm/bidding/application/BiddingModels.java",
+      "contentHash": "707880b1a0e204b94446613bec6c57c1891d54dc113ccfa9b0d627801adc9c3a",
+      "functions": [
+        {
+          "name": "BiddingModels",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "BiddingModels",
+          "methods": [
+            "BiddingModels"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.bidding.domain.Bid",
+          "specifiers": [
+            "Bid"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        }
+      ],
+      "exports": [
+        "BiddingModels"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/bidding/application/BiddingService.java": {
+      "filePath": "backend/src/main/java/com/ktpm/bidding/application/BiddingService.java",
+      "contentHash": "9136f6e20297c6525c55379e73696b1bef71277ef61f237722dd652bd0d54c4c",
+      "functions": [
+        {
+          "name": "bid",
+          "params": [
+            "id",
+            "user",
+            "amount"
+          ],
+          "returnType": "BidResponse",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "history",
+          "params": [
+            "id",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<BidResponse>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "mine",
+          "params": [
+            "id",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<BidResponse>",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "close",
+          "params": [
+            "a",
+            "success"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [
+        {
+          "name": "BiddingService",
+          "methods": [
+            "bid",
+            "history",
+            "mine",
+            "close"
+          ],
+          "properties": [
+            "auctions",
+            "auctionStore",
+            "maintenance",
+            "users",
+            "bids",
+            "work"
+          ],
+          "exported": true,
+          "lineCount": 62
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.auction.application.AuctionService",
+          "specifiers": [
+            "AuctionService"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.bidding.application.BiddingModels.BidResponse",
+          "specifiers": [
+            "BidResponse"
+          ]
+        },
+        {
+          "source": "com.ktpm.bidding.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.common",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.application.UserService",
+          "specifiers": [
+            "UserService"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        }
+      ],
+      "exports": [
+        "bid",
+        "history",
+        "mine",
+        "close",
+        "BiddingService"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/bidding/domain/Bid.java": {
+      "filePath": "backend/src/main/java/com/ktpm/bidding/domain/Bid.java",
+      "contentHash": "2c9c0972d87d2e28a6ce355238acae1e3507d3523461cdf71a53735490f26f34",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Bid",
+          "methods": [],
+          "properties": [
+            "auctionId",
+            "bidderId",
+            "amount",
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.BaseModel",
+          "specifiers": [
+            "BaseModel"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "lombok.Getter",
+          "specifiers": [
+            "Getter"
+          ]
+        },
+        {
+          "source": "lombok.Setter",
+          "specifiers": [
+            "Setter"
+          ]
+        }
+      ],
+      "exports": [
+        "Bid"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/bidding/domain/BidStore.java": {
+      "filePath": "backend/src/main/java/com/ktpm/bidding/domain/BidStore.java",
+      "contentHash": "bcd3a8de48182aa8ce30332ff83cfaf531fccd9defbd0c56b0ef4905fec3ca34",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BidStore",
+          "methods": [
+            "findById",
+            "saveAndFlush",
+            "saveAllAndFlush",
+            "count",
+            "findByAuctionIdAndStatus",
+            "findByAuctionIdOrderByAmountDescIdDesc",
+            "affected",
+            "history",
+            "mine"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.Pages",
+          "specifiers": [
+            "Pages"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "BidStore"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/bidding/infrastructure/BidEntity.java": {
+      "filePath": "backend/src/main/java/com/ktpm/bidding/infrastructure/BidEntity.java",
+      "contentHash": "7122e03e1627899a67adb9e92ba4f05f69928474471b6a9be295f147793b2773",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BidEntity",
+          "methods": [],
+          "properties": [
+            "auctionId",
+            "bidderId",
+            "amount",
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.infrastructure.BaseEntity",
+          "specifiers": [
+            "BaseEntity"
+          ]
+        },
+        {
+          "source": "jakarta.persistence",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "lombok.Getter",
+          "specifiers": [
+            "Getter"
+          ]
+        },
+        {
+          "source": "lombok.Setter",
+          "specifiers": [
+            "Setter"
+          ]
+        }
+      ],
+      "exports": [
+        "BidEntity"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/bidding/infrastructure/BidRepository.java": {
+      "filePath": "backend/src/main/java/com/ktpm/bidding/infrastructure/BidRepository.java",
+      "contentHash": "b6927392f653a489268df80143259bce5c9500612f46217e244ef514d1381ed1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BidRepository",
+          "methods": [
+            "findByAuctionIdOrderByAmountDescIdDesc",
+            "affected",
+            "findByAuctionId",
+            "findByBidderId",
+            "findByAuctionIdAndStatus"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.data.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "BidRepository"
+      ],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/bidding/infrastructure/JpaBidStore.java": {
+      "filePath": "backend/src/main/java/com/ktpm/bidding/infrastructure/JpaBidStore.java",
+      "contentHash": "4e8c2cf1d0ffcce1255a34df531413e1b69ca96a7ff7c78fa2343b7303ad3ee3",
+      "functions": [
+        {
+          "name": "model",
+          "params": [
+            "e"
+          ],
+          "returnType": "Bid",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "findById",
+          "params": [
+            "id"
+          ],
+          "returnType": "Optional<Bid>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "saveAndFlush",
+          "params": [
+            "b"
+          ],
+          "returnType": "Bid",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "saveAllAndFlush",
+          "params": [
+            "bids"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "count",
+          "params": [],
+          "returnType": "long",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "findByAuctionIdAndStatus",
+          "params": [
+            "id",
+            "status"
+          ],
+          "returnType": "List<Bid>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "findByAuctionIdOrderByAmountDescIdDesc",
+          "params": [
+            "id"
+          ],
+          "returnType": "List<Bid>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "affected",
+          "params": [
+            "user"
+          ],
+          "returnType": "List<Long>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "history",
+          "params": [
+            "id",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<Bid>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "mine",
+          "params": [
+            "id",
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<Bid>",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "JpaBidStore",
+          "methods": [
+            "model",
+            "findById",
+            "saveAndFlush",
+            "saveAllAndFlush",
+            "count",
+            "findByAuctionIdAndStatus",
+            "findByAuctionIdOrderByAmountDescIdDesc",
+            "affected",
+            "history",
+            "mine"
+          ],
+          "properties": [
+            "repo"
+          ],
+          "exported": true,
+          "lineCount": 45
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.bidding.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.Pages",
+          "specifiers": [
+            "Pages"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.infrastructure",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Repository",
+          "specifiers": [
+            "Repository"
+          ]
+        }
+      ],
+      "exports": [
+        "findById",
+        "saveAndFlush",
+        "saveAllAndFlush",
+        "count",
+        "findByAuctionIdAndStatus",
+        "findByAuctionIdOrderByAmountDescIdDesc",
+        "affected",
+        "history",
+        "mine",
+        "JpaBidStore"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/ApiExceptionHandler.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/ApiExceptionHandler.java",
+      "contentHash": "f657ec051351265acaa5a999a38ea9606cf8dd8ff23804d494137a40922d6719",
+      "functions": [
+        {
+          "name": "body",
+          "params": [
+            "s",
+            "m",
+            "path"
+          ],
+          "returnType": "ErrorBody",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "business",
+          "params": [
+            "e",
+            "r"
+          ],
+          "returnType": "ResponseEntity<ErrorBody>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "validation",
+          "params": [
+            "e",
+            "r"
+          ],
+          "returnType": "ResponseEntity<ErrorBody>",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "malformed",
+          "params": [
+            "e",
+            "r"
+          ],
+          "returnType": "ResponseEntity<ErrorBody>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "database",
+          "params": [
+            "e",
+            "r"
+          ],
+          "returnType": "ResponseEntity<ErrorBody>",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "forbidden",
+          "params": [
+            "e",
+            "r"
+          ],
+          "returnType": "ResponseEntity<ErrorBody>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "unexpected",
+          "params": [
+            "e",
+            "r"
+          ],
+          "returnType": "ResponseEntity<ErrorBody>",
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiExceptionHandler",
+          "methods": [
+            "body",
+            "business",
+            "validation",
+            "malformed",
+            "database",
+            "forbidden",
+            "unexpected"
+          ],
+          "properties": [
+            "log"
+          ],
+          "exported": true,
+          "lineCount": 75
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.servlet.http.HttpServletRequest",
+          "specifiers": [
+            "HttpServletRequest"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "org.slf4j",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.dao",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.http",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.http.converter.HttpMessageNotReadableException",
+          "specifiers": [
+            "HttpMessageNotReadableException"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.MethodArgumentNotValidException",
+          "specifiers": [
+            "MethodArgumentNotValidException"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.web.method.annotation.MethodArgumentTypeMismatchException",
+          "specifiers": [
+            "MethodArgumentTypeMismatchException"
+          ]
+        }
+      ],
+      "exports": [
+        "body",
+        "ApiExceptionHandler"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/BaseModel.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/BaseModel.java",
+      "contentHash": "59ef013b775dc4d7259706954a934145d2c48099ca8e24f23ac0bd28ed880952",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BaseModel",
+          "methods": [],
+          "properties": [
+            "id",
+            "createdAt",
+            "updatedAt"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "lombok.Getter",
+          "specifiers": [
+            "Getter"
+          ]
+        },
+        {
+          "source": "lombok.Setter",
+          "specifiers": [
+            "Setter"
+          ]
+        }
+      ],
+      "exports": [
+        "BaseModel"
+      ],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/BusinessException.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/BusinessException.java",
+      "contentHash": "e8920ab75e1081476279c632379fa8b85947c201b3475c4e06384b469fda435f",
+      "functions": [
+        {
+          "name": "BusinessException",
+          "params": [
+            "status",
+            "message"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "conflict",
+          "params": [
+            "message"
+          ],
+          "returnType": "BusinessException",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "missing",
+          "params": [
+            "message"
+          ],
+          "returnType": "BusinessException",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "forbidden",
+          "params": [
+            "message"
+          ],
+          "returnType": "BusinessException",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "bad",
+          "params": [
+            "message"
+          ],
+          "returnType": "BusinessException",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "unauthorized",
+          "params": [
+            "message"
+          ],
+          "returnType": "BusinessException",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "BusinessException",
+          "methods": [
+            "BusinessException",
+            "conflict",
+            "missing",
+            "forbidden",
+            "bad",
+            "unauthorized"
+          ],
+          "properties": [
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 45
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "status",
+        "BusinessException",
+        "conflict",
+        "missing",
+        "forbidden",
+        "bad",
+        "unauthorized",
+        "BusinessException"
+      ],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/DevelopmentSeed.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/DevelopmentSeed.java",
+      "contentHash": "5447fd34fb18c9beea6342d88b1eb85612aa50c11af979510efad2e5a4b12ff3",
+      "functions": [
+        {
+          "name": "run",
+          "params": [
+            "args"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "user",
+          "params": [
+            "name",
+            "role",
+            "password"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [
+        {
+          "name": "DevelopmentSeed",
+          "methods": [
+            "run",
+            "user"
+          ],
+          "properties": [
+            "users",
+            "passwords"
+          ],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.user.domain.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain.UserStore",
+          "specifiers": [
+            "UserStore"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.boot",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.autoconfigure.condition.ConditionalOnProperty",
+          "specifiers": [
+            "ConditionalOnProperty"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Profile",
+          "specifiers": [
+            "Profile"
+          ]
+        },
+        {
+          "source": "org.springframework.security.crypto.password.PasswordEncoder",
+          "specifiers": [
+            "PasswordEncoder"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction.annotation.Transactional",
+          "specifiers": [
+            "Transactional"
+          ]
+        }
+      ],
+      "exports": [
+        "run",
+        "DevelopmentSeed"
+      ],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/OpenApiConfig.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/OpenApiConfig.java",
+      "contentHash": "ae301bdb91594bd0ee2d546d265bd4a33145b41745c4111f5f566019c51e5d41",
+      "functions": [
+        {
+          "name": "api",
+          "params": [],
+          "returnType": "OpenAPI",
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "operationContracts",
+          "params": [],
+          "returnType": "org.springdoc.core.customizers.OperationCustomizer",
+          "exported": false,
+          "lineCount": 40
+        }
+      ],
+      "classes": [
+        {
+          "name": "OpenApiConfig",
+          "methods": [
+            "api",
+            "operationContracts"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 73
+        }
+      ],
+      "imports": [
+        {
+          "source": "io.swagger.v3.oas.models",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "io.swagger.v3.oas.models.info.Info",
+          "specifiers": [
+            "Info"
+          ]
+        },
+        {
+          "source": "io.swagger.v3.oas.models.security",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "OpenApiConfig"
+      ],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/Pages.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/Pages.java",
+      "contentHash": "539e456f6c97efb516c8aaea177c8f2572186504c842d93e1496f41629e04bf6",
+      "functions": [
+        {
+          "name": "Pages",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "validate",
+          "params": [
+            "page",
+            "size"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "map",
+          "params": [
+            "page",
+            "mapper"
+          ],
+          "returnType": "Result<B>",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "Pages",
+          "methods": [
+            "Pages",
+            "validate",
+            "map"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "java.util.function.Function",
+          "specifiers": [
+            "Function"
+          ]
+        }
+      ],
+      "exports": [
+        "validate",
+        "map",
+        "Pages"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/UnitOfWork.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/UnitOfWork.java",
+      "contentHash": "3bc6190865fb0901a397be8e28209330f73f166a95bc9e4fc9e1050221217cb1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UnitOfWork",
+          "methods": [
+            "read",
+            "write",
+            "write",
+            "mandatory"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.util.function.Supplier",
+          "specifiers": [
+            "Supplier"
+          ]
+        }
+      ],
+      "exports": [
+        "UnitOfWork"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/infrastructure/ApplicationConfiguration.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/infrastructure/ApplicationConfiguration.java",
+      "contentHash": "40b1e52f53e5abebb40df454fe5a00240f88e80eb7f9bd3829ff5bc497b3292f",
+      "functions": [
+        {
+          "name": "userService",
+          "params": [
+            "u",
+            "w"
+          ],
+          "returnType": "UserService",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "authService",
+          "params": [
+            "u",
+            "p",
+            "t",
+            "w"
+          ],
+          "returnType": "AuthService",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "auctionService",
+          "params": [
+            "a",
+            "u",
+            "g",
+            "w"
+          ],
+          "returnType": "AuctionService",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "biddingService",
+          "params": [
+            "a",
+            "s",
+            "g",
+            "u",
+            "b",
+            "w"
+          ],
+          "returnType": "BiddingService",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "lifecycle",
+          "params": [
+            "a",
+            "b",
+            "g",
+            "s",
+            "w"
+          ],
+          "returnType": "AuctionLifecycleService",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "adminService",
+          "params": [
+            "u",
+            "a",
+            "b",
+            "g",
+            "w"
+          ],
+          "returnType": "AdminService",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApplicationConfiguration",
+          "methods": [
+            "userService",
+            "authService",
+            "auctionService",
+            "biddingService",
+            "lifecycle",
+            "adminService"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 40
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.admin.application.AdminService",
+          "specifiers": [
+            "AdminService"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.application",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.auth.application",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.bidding.application.BiddingService",
+          "specifiers": [
+            "BiddingService"
+          ]
+        },
+        {
+          "source": "com.ktpm.bidding.domain.BidStore",
+          "specifiers": [
+            "BidStore"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.UnitOfWork",
+          "specifiers": [
+            "UnitOfWork"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.application.UserService",
+          "specifiers": [
+            "UserService"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain.UserStore",
+          "specifiers": [
+            "UserStore"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "ApplicationConfiguration"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/infrastructure/BaseEntity.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/infrastructure/BaseEntity.java",
+      "contentHash": "bbbbbfe8c36fa46c5c0b798186970a80a643506a64b7cc0f15311d8574ec74d9",
+      "functions": [
+        {
+          "name": "createTimestamps",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "updateTimestamp",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "BaseEntity",
+          "methods": [
+            "createTimestamps",
+            "updateTimestamp"
+          ],
+          "properties": [
+            "id",
+            "createdAt",
+            "updatedAt"
+          ],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.persistence",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "lombok.Getter",
+          "specifiers": [
+            "Getter"
+          ]
+        },
+        {
+          "source": "lombok.Setter",
+          "specifiers": [
+            "Setter"
+          ]
+        }
+      ],
+      "exports": [
+        "BaseEntity"
+      ],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/infrastructure/JpaMapping.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/infrastructure/JpaMapping.java",
+      "contentHash": "0592827a0223c86bce130e770c0bcd148c144d048a3a0289ad0bebe62f9286cb",
+      "functions": [
+        {
+          "name": "JpaMapping",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "model",
+          "params": [
+            "entity",
+            "factory"
+          ],
+          "returnType": "M",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "save",
+          "params": [
+            "model",
+            "repo",
+            "factory"
+          ],
+          "returnType": "M",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "JpaMapping",
+          "methods": [
+            "JpaMapping",
+            "model",
+            "save"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.BaseModel",
+          "specifiers": [
+            "BaseModel"
+          ]
+        },
+        {
+          "source": "java.util.function.Supplier",
+          "specifiers": [
+            "Supplier"
+          ]
+        },
+        {
+          "source": "org.springframework.beans.BeanUtils",
+          "specifiers": [
+            "BeanUtils"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository.JpaRepository",
+          "specifiers": [
+            "JpaRepository"
+          ]
+        }
+      ],
+      "exports": [
+        "model",
+        "save",
+        "JpaMapping"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/infrastructure/JpaPages.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/infrastructure/JpaPages.java",
+      "contentHash": "820e63af92c27e65f3770883aadb46273eb6fd14e1739db59258f2179d206cc9",
+      "functions": [
+        {
+          "name": "JpaPages",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "request",
+          "params": [
+            "page",
+            "size"
+          ],
+          "returnType": "Pageable",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "result",
+          "params": [
+            "p",
+            "mapper"
+          ],
+          "returnType": "Pages.Result<M>",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "JpaPages",
+          "methods": [
+            "JpaPages",
+            "request",
+            "result"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.Pages",
+          "specifiers": [
+            "Pages"
+          ]
+        },
+        {
+          "source": "java.util.function.Function",
+          "specifiers": [
+            "Function"
+          ]
+        },
+        {
+          "source": "org.springframework.data.domain",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "request",
+        "result",
+        "JpaPages"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/common/infrastructure/SpringUnitOfWork.java": {
+      "filePath": "backend/src/main/java/com/ktpm/common/infrastructure/SpringUnitOfWork.java",
+      "contentHash": "e32d1bab971b3799f0942dd8368473e66657c92406e3adcc7475c4ce38333b6b",
+      "functions": [
+        {
+          "name": "SpringUnitOfWork",
+          "params": [
+            "manager"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "read",
+          "params": [
+            "action"
+          ],
+          "returnType": "T",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "write",
+          "params": [
+            "action"
+          ],
+          "returnType": "T",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "mandatory",
+          "params": [
+            "action"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "SpringUnitOfWork",
+          "methods": [
+            "SpringUnitOfWork",
+            "read",
+            "write",
+            "mandatory"
+          ],
+          "properties": [
+            "reads",
+            "writes",
+            "mandatory"
+          ],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.UnitOfWork",
+          "specifiers": [
+            "UnitOfWork"
+          ]
+        },
+        {
+          "source": "java.util.function.Supplier",
+          "specifiers": [
+            "Supplier"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction.support.TransactionTemplate",
+          "specifiers": [
+            "TransactionTemplate"
+          ]
+        }
+      ],
+      "exports": [
+        "SpringUnitOfWork",
+        "read",
+        "write",
+        "mandatory",
+        "SpringUnitOfWork"
+      ],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/user/application/UserDtos.java": {
+      "filePath": "backend/src/main/java/com/ktpm/user/application/UserDtos.java",
+      "contentHash": "13c43c421ff95c2fc94c93d8c9fecee7ad97a6effc90d4ec20717ece359087ff",
+      "functions": [
+        {
+          "name": "UserDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "UserDtos",
+          "methods": [
+            "UserDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.user.domain.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        }
+      ],
+      "exports": [
+        "UserDtos"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/user/application/UserService.java": {
+      "filePath": "backend/src/main/java/com/ktpm/user/application/UserService.java",
+      "contentHash": "d3a34d13a2822e4d98e8e82d8841c3b3e67e4c2e6da922db0bc141d90d4c17e6",
+      "functions": [
+        {
+          "name": "get",
+          "params": [
+            "id"
+          ],
+          "returnType": "Profile",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "requireExists",
+          "params": [
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "UserService",
+          "methods": [
+            "get",
+            "requireExists"
+          ],
+          "properties": [
+            "users",
+            "work"
+          ],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.application.UserDtos.Profile",
+          "specifiers": [
+            "Profile"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain.UserStore",
+          "specifiers": [
+            "UserStore"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        }
+      ],
+      "exports": [
+        "get",
+        "requireExists",
+        "UserService"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/user/domain/User.java": {
+      "filePath": "backend/src/main/java/com/ktpm/user/domain/User.java",
+      "contentHash": "9bcd2692c3399693d71c2808d044fc2c0b1d6ca8920e60d51f9a3bfd56b18e2d",
+      "functions": [],
+      "classes": [
+        {
+          "name": "User",
+          "methods": [],
+          "properties": [
+            "TOKEN_VERSIONS",
+            "username",
+            "email",
+            "passwordHash",
+            "role",
+            "tokenVersion"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.BaseModel",
+          "specifiers": [
+            "BaseModel"
+          ]
+        }
+      ],
+      "exports": [
+        "User"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/user/domain/UserStore.java": {
+      "filePath": "backend/src/main/java/com/ktpm/user/domain/UserStore.java",
+      "contentHash": "849ebdb222c42cfa78e2ee68c513e1f155729934917b5e465e354c01eb9ed6c6",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserStore",
+          "methods": [
+            "findById",
+            "lockById",
+            "findByUsername",
+            "findByUsernameOrEmail",
+            "existsByUsernameOrEmail",
+            "existsById",
+            "saveAndFlush",
+            "delete",
+            "list"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.Pages",
+          "specifiers": [
+            "Pages"
+          ]
+        },
+        {
+          "source": "java.util.Optional",
+          "specifiers": [
+            "Optional"
+          ]
+        }
+      ],
+      "exports": [
+        "UserStore"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/user/infrastructure/JpaUserStore.java": {
+      "filePath": "backend/src/main/java/com/ktpm/user/infrastructure/JpaUserStore.java",
+      "contentHash": "68723c393e85251963053de34e83262a64761d46f953bef7dd7b3442904ceb2e",
+      "functions": [
+        {
+          "name": "model",
+          "params": [
+            "e"
+          ],
+          "returnType": "User",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "findById",
+          "params": [
+            "id"
+          ],
+          "returnType": "Optional<User>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "lockById",
+          "params": [
+            "id"
+          ],
+          "returnType": "Optional<User>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "findByUsername",
+          "params": [
+            "name"
+          ],
+          "returnType": "Optional<User>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "findByUsernameOrEmail",
+          "params": [
+            "name",
+            "email"
+          ],
+          "returnType": "Optional<User>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "existsByUsernameOrEmail",
+          "params": [
+            "name",
+            "email"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "existsById",
+          "params": [
+            "id"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "saveAndFlush",
+          "params": [
+            "u"
+          ],
+          "returnType": "User",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "delete",
+          "params": [
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "list",
+          "params": [
+            "page",
+            "size"
+          ],
+          "returnType": "Pages.Result<User>",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "JpaUserStore",
+          "methods": [
+            "model",
+            "findById",
+            "lockById",
+            "findByUsername",
+            "findByUsernameOrEmail",
+            "existsByUsernameOrEmail",
+            "existsById",
+            "saveAndFlush",
+            "delete",
+            "list"
+          ],
+          "properties": [
+            "repo",
+            "entities"
+          ],
+          "exported": true,
+          "lineCount": 48
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.Pages",
+          "specifiers": [
+            "Pages"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.infrastructure",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.EntityManager",
+          "specifiers": [
+            "EntityManager"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "lombok.RequiredArgsConstructor",
+          "specifiers": [
+            "RequiredArgsConstructor"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Repository",
+          "specifiers": [
+            "Repository"
+          ]
+        }
+      ],
+      "exports": [
+        "findById",
+        "lockById",
+        "findByUsername",
+        "findByUsernameOrEmail",
+        "existsByUsernameOrEmail",
+        "existsById",
+        "saveAndFlush",
+        "delete",
+        "list",
+        "JpaUserStore"
+      ],
+      "totalLines": 59,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/user/infrastructure/UserEntity.java": {
+      "filePath": "backend/src/main/java/com/ktpm/user/infrastructure/UserEntity.java",
+      "contentHash": "8398b839aefb4cde1a66590fe1e605a8ba22c7676d7418347076e1878b76eace",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserEntity",
+          "methods": [],
+          "properties": [
+            "TOKEN_VERSIONS",
+            "username",
+            "email",
+            "passwordHash",
+            "role",
+            "tokenVersion"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.common.infrastructure.BaseEntity",
+          "specifiers": [
+            "BaseEntity"
+          ]
+        },
+        {
+          "source": "jakarta.persistence",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "UserEntity"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/java/com/ktpm/user/infrastructure/UserRepository.java": {
+      "filePath": "backend/src/main/java/com/ktpm/user/infrastructure/UserRepository.java",
+      "contentHash": "411e5fddf0d004a0bf1f74428f7c3456865e5dfb5c486cc215e7a24df0497696",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserRepository",
+          "methods": [
+            "findByUsername",
+            "findByEmail",
+            "findByUsernameOrEmail",
+            "existsByUsernameOrEmail",
+            "lockById"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.persistence.LockModeType",
+          "specifiers": [
+            "LockModeType"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.data.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.data.repository.query.Param",
+          "specifiers": [
+            "Param"
+          ]
+        }
+      ],
+      "exports": [
+        "UserRepository"
+      ],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/main/resources/application-dev.yml": {
+      "filePath": "backend/src/main/resources/application-dev.yml",
+      "contentHash": "0baf2aac33a4a835f3cdbaff915574d82bbbe52681318abbc362274087a8791e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "backend/src/main/resources/application.yml": {
+      "filePath": "backend/src/main/resources/application.yml",
+      "contentHash": "d9f3b889664b62b3b6a41b05993d4fa4e4bb8a625e6c964048f90864d12912c4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": false
+    },
+    "backend/src/main/resources/db/migration/V1__create_schema.sql": {
+      "filePath": "backend/src/main/resources/db/migration/V1__create_schema.sql",
+      "contentHash": "d2bb6184cff6f72e951b99d4b3abd1916295f5e5a35da27a28d310a79b4458a9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": false
+    },
+    "backend/src/test/java/com/ktpm/ApiIntegrationTest.java": {
+      "filePath": "backend/src/test/java/com/ktpm/ApiIntegrationTest.java",
+      "contentHash": "9fbca99b0cd5454c51aedc96f1ef621a2dc0cb383534df971012b56137dd4b1c",
+      "functions": [
+        {
+          "name": "failedAuctionWriteRollsBackBidAndPreviousLeader",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "reusedDatabaseIdDoesNotReviveOldToken",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "createBody",
+          "params": [
+            "price",
+            "url"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "sessionAndLogoutRevocation",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "createIncludesItemAndAtMostOneImage",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "priceAndImageValidation",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "schemaAndOpenApiOnlyContainCurrentFeatures",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "publicReadsProtectedWritesAndAdminPermissions",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "searchLiteralWildcardsAndPagination",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "sellerDeleteWithoutBidAndAdminDeleteWithBid",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "deleteUserRemovesOwnedAuctionsAndRecalculatesActiveLeader",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "deletingWinnerRecalculatesEndedResultAndLastBidMakesFailed",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "deletionProtectsSelfAndIsAtomicOnMissingTarget",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "removedApisHaveNoControllers",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiIntegrationTest",
+          "methods": [
+            "failedAuctionWriteRollsBackBidAndPreviousLeader",
+            "reusedDatabaseIdDoesNotReviveOldToken",
+            "createBody",
+            "sessionAndLogoutRevocation",
+            "createIncludesItemAndAtMostOneImage",
+            "priceAndImageValidation",
+            "schemaAndOpenApiOnlyContainCurrentFeatures",
+            "publicReadsProtectedWritesAndAdminPermissions",
+            "searchLiteralWildcardsAndPagination",
+            "sellerDeleteWithoutBidAndAdminDeleteWithBid",
+            "deleteUserRemovesOwnedAuctionsAndRecalculatesActiveLeader",
+            "deletingWinnerRecalculatesEndedResultAndLastBidMakesFailed",
+            "deletionProtectsSelfAndIsAtomicOnMissingTarget",
+            "removedApisHaveNoControllers"
+          ],
+          "properties": [
+            "json"
+          ],
+          "exported": false,
+          "lineCount": 263
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.junit.jupiter.api.Assertions",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.test.web.servlet.result.MockMvcResultMatchers",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.fasterxml.jackson.databind",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.auth.application.AuthModels.Login",
+          "specifiers": [
+            "Login"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        },
+        {
+          "source": "org.springframework.test.web.servlet.request.MockMvcRequestBuilders",
+          "specifiers": [
+            "MockMvcRequestBuilders"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 276,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/test/java/com/ktpm/ArchitectureBoundaryTest.java": {
+      "filePath": "backend/src/test/java/com/ktpm/ArchitectureBoundaryTest.java",
+      "contentHash": "23de74bed82b090aef4c094409eb1383bd39d4db4e448c561367008964fbadca",
+      "functions": [
+        {
+          "name": "businessSourcesHaveNoWebDatabaseOrInfrastructureDependencies",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 27
+        },
+        {
+          "name": "businessModelsAreNotOrmEntities",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [
+        {
+          "name": "ArchitectureBoundaryTest",
+          "methods": [
+            "businessSourcesHaveNoWebDatabaseOrInfrastructureDependencies",
+            "businessModelsAreNotOrmEntities"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 41
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.junit.jupiter.api.Assertions",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.nio.file",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.util.regex.Pattern",
+          "specifiers": [
+            "Pattern"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 51,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/test/java/com/ktpm/ConcurrencyIntegrationTest.java": {
+      "filePath": "backend/src/test/java/com/ktpm/ConcurrencyIntegrationTest.java",
+      "contentHash": "6ee97d22bbd8b8bf0e0eebf3896e6049d7118cb17dd0f7cb6a09875c4476afa8",
+      "functions": [
+        {
+          "name": "race",
+          "params": [
+            "n",
+            "action"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "twelveBiddersLeaveHighestAcceptedBidAndSingleLeader",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "equalConcurrentBidsOnlyAcceptOne",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "repeatedFinalizationHasOneStableWinner",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "scheduledRecoveryAndNoBidEnd",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "expiredBidIsRejectedEvenBeforeSchedulerRuns",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "cleanupRacingBidLeavesNoOrphans",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "accountDeletionRacingBidRecalculatesConsistently",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "independentAuctionsAcceptSameUsersConcurrently",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConcurrencyIntegrationTest",
+          "methods": [
+            "race",
+            "twelveBiddersLeaveHighestAcceptedBidAndSingleLeader",
+            "equalConcurrentBidsOnlyAcceptOne",
+            "repeatedFinalizationHasOneStableWinner",
+            "scheduledRecoveryAndNoBidEnd",
+            "expiredBidIsRejectedEvenBeforeSchedulerRuns",
+            "cleanupRacingBidLeavesNoOrphans",
+            "accountDeletionRacingBidRecalculatesConsistently",
+            "independentAuctionsAcceptSameUsersConcurrently"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 166
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.junit.jupiter.api.Assertions",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.application.AuctionModels.CreateAuctionRequest",
+          "specifiers": [
+            "CreateAuctionRequest"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.util.concurrent",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.util.function.IntConsumer",
+          "specifiers": [
+            "IntConsumer"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 180,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/test/java/com/ktpm/DatabaseTest.java": {
+      "filePath": "backend/src/test/java/com/ktpm/DatabaseTest.java",
+      "contentHash": "1ce4fec895994c797a481770ee12e8ab79e5b49023757de391a00388b48b3eaf",
+      "functions": [
+        {
+          "name": "configure",
+          "params": [
+            "r"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [
+        {
+          "name": "DatabaseTest",
+          "methods": [
+            "configure"
+          ],
+          "properties": [
+            "url",
+            "username",
+            "password",
+            "embedded",
+            "container"
+          ],
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "imports": [
+        {
+          "source": "io.zonky.test.db.postgres.embedded.EmbeddedPostgres",
+          "specifiers": [
+            "EmbeddedPostgres"
+          ]
+        },
+        {
+          "source": "org.springframework.test.context.DynamicPropertyRegistry",
+          "specifiers": [
+            "DynamicPropertyRegistry"
+          ]
+        },
+        {
+          "source": "org.springframework.test.context.DynamicPropertySource",
+          "specifiers": [
+            "DynamicPropertySource"
+          ]
+        },
+        {
+          "source": "org.testcontainers.containers.PostgreSQLContainer",
+          "specifiers": [
+            "PostgreSQLContainer"
+          ]
+        }
+      ],
+      "exports": [
+        "DatabaseTest"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/test/java/com/ktpm/DomainRulesTest.java": {
+      "filePath": "backend/src/test/java/com/ktpm/DomainRulesTest.java",
+      "contentHash": "bf026e086933325d7fc8b59dcebf3106e2ad0933bd969e2b0c276b8bdbe93d4c",
+      "functions": [
+        {
+          "name": "auction",
+          "params": [],
+          "returnType": "Auction",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "firstBidMayEqualStartingPrice",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "nextBidUsesExactDecimalStep",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "ownerCannotBid",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "deadlineIsExclusive",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "scheduledAndTerminalCannotBid",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "invalidCreationIsRejected",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [
+        {
+          "name": "DomainRulesTest",
+          "methods": [
+            "auction",
+            "firstBidMayEqualStartingPrice",
+            "nextBidUsesExactDecimalStep",
+            "ownerCannotBid",
+            "deadlineIsExclusive",
+            "scheduledAndTerminalCannotBid",
+            "invalidCreationIsRejected"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 66
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.junit.jupiter.api.Assertions",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.domain",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.Test",
+          "specifiers": [
+            "Test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 77,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/test/java/com/ktpm/LocalDemo.java": {
+      "filePath": "backend/src/test/java/com/ktpm/LocalDemo.java",
+      "contentHash": "5f48cf5fd7e7537c539ab5ecf81bfddad9e950c941bd146372c966eea18fb0b4",
+      "functions": [
+        {
+          "name": "main",
+          "params": [
+            "args"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 34
+        }
+      ],
+      "classes": [
+        {
+          "name": "LocalDemo",
+          "methods": [
+            "main"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 36
+        }
+      ],
+      "imports": [
+        {
+          "source": "io.zonky.test.db.postgres.embedded.EmbeddedPostgres",
+          "specifiers": [
+            "EmbeddedPostgres"
+          ]
+        },
+        {
+          "source": "java.nio.file",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "java.util",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.SpringApplication",
+          "specifiers": [
+            "SpringApplication"
+          ]
+        }
+      ],
+      "exports": [
+        "main",
+        "LocalDemo"
+      ],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "backend/src/test/java/com/ktpm/TestSupport.java": {
+      "filePath": "backend/src/test/java/com/ktpm/TestSupport.java",
+      "contentHash": "9ced658249c8df63a7f2d2670fe7e91e125d4feac753352aa780247da7ce5ba8",
+      "functions": [
+        {
+          "name": "reset",
+          "params": [],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "account",
+          "params": [],
+          "returnType": "Profile",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "administrator",
+          "params": [],
+          "returnType": "Profile",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "token",
+          "params": [
+            "p"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "auction",
+          "params": [
+            "seller"
+          ],
+          "returnType": "AuctionResponse",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "bid",
+          "params": [
+            "auction",
+            "user",
+            "amount"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "TestSupport",
+          "methods": [
+            "reset",
+            "account",
+            "administrator",
+            "token",
+            "auction",
+            "bid"
+          ],
+          "properties": [
+            "auth",
+            "auctions",
+            "lifecycle",
+            "auctionRepo",
+            "bidding",
+            "bids",
+            "admin",
+            "users",
+            "mvc",
+            "jdbc",
+            "names"
+          ],
+          "exported": true,
+          "lineCount": 55
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.ktpm.admin.application.AdminService",
+          "specifiers": [
+            "AdminService"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.application",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.application.AuctionModels",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.auction.domain.AuctionStore",
+          "specifiers": [
+            "AuctionStore"
+          ]
+        },
+        {
+          "source": "com.ktpm.auth.application.AuthModels",
+          "specifiers": [
+            "*"
+          ]
+        },
+        {
+          "source": "com.ktpm.auth.application.AuthService",
+          "specifiers": [
+            "AuthService"
+          ]
+        },
+        {
+          "source": "com.ktpm.bidding.application.BiddingService",
+          "specifiers": [
+            "BiddingService"
+          ]
+        },
+        {
+          "source": "com.ktpm.bidding.domain.BidStore",
+          "specifiers": [
+            "BidStore"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.application.UserDtos.Profile",
+          "specifiers": [
+            "Profile"
+          ]
+        },
+        {
+          "source": "com.ktpm.user.domain.UserStore",
+          "specifiers": [
+            "UserStore"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "java.util.concurrent.atomic.AtomicInteger",
+          "specifiers": [
+            "AtomicInteger"
+          ]
+        },
+        {
+          "source": "org.junit.jupiter.api.BeforeEach",
+          "specifiers": [
+            "BeforeEach"
+          ]
+        },
+        {
+          "source": "org.springframework.beans.factory.annotation.Autowired",
+          "specifiers": [
+            "Autowired"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc",
+          "specifiers": [
+            "AutoConfigureMockMvc"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.test.context.SpringBootTest",
+          "specifiers": [
+            "SpringBootTest"
+          ]
+        },
+        {
+          "source": "org.springframework.jdbc.core.JdbcTemplate",
+          "specifiers": [
+            "JdbcTemplate"
+          ]
+        },
+        {
+          "source": "org.springframework.test.web.servlet.MockMvc",
+          "specifiers": [
+            "MockMvc"
+          ]
+        }
+      ],
+      "exports": [
+        "TestSupport"
+      ],
+      "totalLines": 78,
+      "hasStructuralAnalysis": true
+    },
+    "docker-compose.yml": {
+      "filePath": "docker-compose.yml",
+      "contentHash": "d44eaeb2a07984525cf0e1530a9bd5359ae071e8fd28f92bca638205e1a4335a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 55,
+      "hasStructuralAnalysis": false
+    },
+    "docs/API.md": {
+      "filePath": "docs/API.md",
+      "contentHash": "f6fc5e48784106a61d1bd708aad7b6263c008b13bc295c5694cb53c5d8348150",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 92,
+      "hasStructuralAnalysis": false
+    },
+    "docs/CAI_DAT_VA_CHAY.md": {
+      "filePath": "docs/CAI_DAT_VA_CHAY.md",
+      "contentHash": "323ff17fb47a19d201e8be0bad1b6f915b60e579a30b70f7f164be77f3fb0b3c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": false
+    },
+    "docs/DATABASE.md": {
+      "filePath": "docs/DATABASE.md",
+      "contentHash": "4320cad8bbc800f2c2b5ace9badb6c0181ee43d1978ada343842fecba993f90c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 126,
+      "hasStructuralAnalysis": false
+    },
+    "docs/KAGGLE_CPU.md": {
+      "filePath": "docs/KAGGLE_CPU.md",
+      "contentHash": "c9ef8c6191718f0d57233a11b0f95df0d7880c80f5aba7b4078eed69da232d9f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 139,
+      "hasStructuralAnalysis": false
+    },
+    "docs/KIEN_TRUC.md": {
+      "filePath": "docs/KIEN_TRUC.md",
+      "contentHash": "a992a9da5dbf43f9be544783dc75750571bca8c86252d5bd1f00ada8f7a2ae64",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "docs/KIEN_TRUC_BACKEND.md": {
+      "filePath": "docs/KIEN_TRUC_BACKEND.md",
+      "contentHash": "69d9a2c1fc824bf1646fc00c81eddc5f2c47549ee402a425a012db936e6c2f07",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 71,
+      "hasStructuralAnalysis": false
+    },
+    "docs/KIEN_TRUC_FRONTEND.md": {
+      "filePath": "docs/KIEN_TRUC_FRONTEND.md",
+      "contentHash": "f407ec8de4c080adb41121620df2566563e86e5b6b6042ae068d020f677429b7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 86,
+      "hasStructuralAnalysis": false
+    },
+    "docs/NGHIEP_VU.md": {
+      "filePath": "docs/NGHIEP_VU.md",
+      "contentHash": "348861c2f16eeec0928ee9e3c1b35fd54b0a9b9d51011f8a14338f9cbe6c3c4c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 66,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/.dockerignore": {
+      "filePath": "frontend/.dockerignore",
+      "contentHash": "893c78a0b6d1285e0e22118b0c67729c6ba7c59da0527f2953d8af6f866a8883",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/.env.example": {
+      "filePath": "frontend/.env.example",
+      "contentHash": "f21df994ac7e98b32bfe28a0b11bd521c0764d6a7084f4109a7f6ab2b1143db8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/.prettierignore": {
+      "filePath": "frontend/.prettierignore",
+      "contentHash": "db6cd48a4550aabb407d020cb6999cef5d18a7e0116f3882575f28371d3a42b5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/Dockerfile": {
+      "filePath": "frontend/Dockerfile",
+      "contentHash": "5a8da9e6e0d08460effe58610d15de22861ddfb0adb3ab93cf760a0c6ec99b84",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/e2e/full.spec.ts": {
+      "filePath": "frontend/e2e/full.spec.ts",
+      "contentHash": "8d894c82ebdf568d5738777d1f341e25a6ad12e3ca479374c8ec181bcc1987b0",
+      "functions": [
+        {
+          "name": "call",
+          "params": [
+            "request",
+            "path",
+            "method",
+            "body",
+            "token"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "account",
+          "params": [
+            "request"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "administrator",
+          "params": [
+            "request"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "create",
+          "params": [
+            "request",
+            "seller",
+            "name",
+            "end",
+            "start"
+          ],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "login",
+          "params": [
+            "page",
+            "name",
+            "pw"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "bid",
+          "params": [
+            "page",
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@playwright/test",
+          "specifiers": [
+            "test",
+            "expect",
+            "APIRequestContext",
+            "Page"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 406,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/index.html": {
+      "filePath": "frontend/index.html",
+      "contentHash": "8d1953982105a13d07fdce67df7d099239160dc3efea95604f8a2ae82d224c5a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/nginx.conf.template": {
+      "filePath": "frontend/nginx.conf.template",
+      "contentHash": "21111f6cc3fef227840d469d592af4eeae71e08f0472e6909b2724c522aeb29e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/package.json": {
+      "filePath": "frontend/package.json",
+      "contentHash": "dcb4ea15c64a590076424811a1f5658da2c30eef7e0088b0ec23abb080d3bfe5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/playwright.config.ts": {
+      "filePath": "frontend/playwright.config.ts",
+      "contentHash": "e1b7fdf111b789b85a3b6ba61186051c1bd1d83e163186b23ccf69ce29e65041",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@playwright/test",
+          "specifiers": [
+            "defineConfig"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/App.tsx": {
+      "filePath": "frontend/src/App.tsx",
+      "contentHash": "2e1ed8859a519411b1afdc80a6e63a8a0bb12c5f36e624b59eea2f0a99e2d052",
+      "functions": [
+        {
+          "name": "App",
+          "params": [],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "classes": [
+        {
+          "name": "ErrorBoundary",
+          "methods": [
+            "getDerivedStateFromError",
+            "render"
+          ],
+          "properties": [
+            "state"
+          ],
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "Component",
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "Route",
+            "Routes"
+          ]
+        },
+        {
+          "source": "./components",
+          "specifiers": [
+            "Empty",
+            "ErrorBox",
+            "Guard",
+            "Layout"
+          ]
+        },
+        {
+          "source": "./pages/AuthPages",
+          "specifiers": [
+            "AuthPage"
+          ]
+        },
+        {
+          "source": "./pages/ExplorePage",
+          "specifiers": [
+            "ExplorePage"
+          ]
+        },
+        {
+          "source": "./pages/AuctionPage",
+          "specifiers": [
+            "AuctionPage"
+          ]
+        },
+        {
+          "source": "./pages/ActivityPage",
+          "specifiers": [
+            "ActivityPage"
+          ]
+        },
+        {
+          "source": "./pages/SellingPages",
+          "specifiers": [
+            "SellingPage",
+            "AuctionFormPage"
+          ]
+        },
+        {
+          "source": "./pages/AdminPages",
+          "specifiers": [
+            "AdminLayout",
+            "AdminHome",
+            "AdminUsers",
+            "AdminAuctions"
+          ]
+        }
+      ],
+      "exports": [
+        "ErrorBoundary",
+        "App"
+      ],
+      "totalLines": 71,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/components.tsx": {
+      "filePath": "frontend/src/components.tsx",
+      "contentHash": "b8ca62c778eaa8203d79bc27f990ddfcfe89f02234e0f4620fd881df4e9c94a3",
+      "functions": [
+        {
+          "name": "Status",
+          "params": [
+            "{\r\n  value,\r\n  account = false,\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "Heading",
+          "params": [
+            "{\r\n  eyebrow,\r\n  title,\r\n  description,\r\n  children,\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "Loading",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "Empty",
+          "params": [
+            "{\r\n  title = \"Chưa có dữ liệu\",\r\n  children,\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "ErrorBox",
+          "params": [
+            "{\r\n  error,\r\n  retry,\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "Field",
+          "params": [
+            "{\r\n  label,\r\n  error,\r\n  hint,\r\n  children,\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "Pager",
+          "params": [
+            "{\r\n  data,\r\n  onChange,\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "Confirm",
+          "params": [
+            "{\r\n  title,\r\n  children,\r\n  onConfirm,\r\n  pending,\r\n  trigger,\r\n  danger = false,\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 63
+        },
+        {
+          "name": "AuctionImage",
+          "params": [
+            "{\r\n  auction,\r\n  className = \"\",\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "AuctionCard",
+          "params": [
+            "{ auction }"
+          ],
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "Guard",
+          "params": [
+            "{ admin = false }"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "Layout",
+          "params": [],
+          "exported": true,
+          "lineCount": 104
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "Children",
+            "cloneElement",
+            "isValidElement",
+            "useEffect",
+            "useRef",
+            "useState",
+            "ReactElement",
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "NavLink",
+            "Outlet",
+            "useLocation",
+            "Navigate"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowUpRight",
+            "Gavel",
+            "Menu",
+            "Store",
+            "Activity",
+            "UserRound",
+            "ShieldCheck",
+            "LogOut",
+            "Search",
+            "RefreshCw",
+            "X"
+          ]
+        },
+        {
+          "source": "./context",
+          "specifiers": [
+            "useAuth",
+            "useNotice"
+          ]
+        },
+        {
+          "source": "./types",
+          "specifiers": [
+            "Auction",
+            "Page"
+          ]
+        },
+        {
+          "source": "./lib/money",
+          "specifiers": [
+            "date",
+            "money"
+          ]
+        }
+      ],
+      "exports": [
+        "labels",
+        "Status",
+        "Heading",
+        "Loading",
+        "Empty",
+        "ErrorBox",
+        "Field",
+        "Pager",
+        "Confirm",
+        "AuctionImage",
+        "AuctionCard",
+        "Guard",
+        "Layout"
+      ],
+      "totalLines": 431,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/context.tsx": {
+      "filePath": "frontend/src/context.tsx",
+      "contentHash": "955c6f06bce3c53e4c38922ddb23e2938e4699a8173cf4972c7858615b3077d6",
+      "functions": [
+        {
+          "name": "useAuth",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "AuthProvider",
+          "params": [
+            "{ children }"
+          ],
+          "exported": true,
+          "lineCount": 82
+        },
+        {
+          "name": "useNotice",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "NoticeProvider",
+          "params": [
+            "{ children }"
+          ],
+          "exported": true,
+          "lineCount": 30
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "createContext",
+            "useContext",
+            "useEffect",
+            "useRef",
+            "useState",
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useQueryClient"
+          ]
+        },
+        {
+          "source": "./lib/api",
+          "specifiers": [
+            "api",
+            "getToken",
+            "setToken"
+          ]
+        },
+        {
+          "source": "./types",
+          "specifiers": [
+            "Profile",
+            "Token"
+          ]
+        }
+      ],
+      "exports": [
+        "useAuth",
+        "AuthProvider",
+        "useNotice",
+        "NoticeProvider"
+      ],
+      "totalLines": 139,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/lib/api.ts": {
+      "filePath": "frontend/src/lib/api.ts",
+      "contentHash": "e10498b6e27867e09d7dd52b40b022dae7cacee205de32ad80af598d549444c7",
+      "functions": [
+        {
+          "name": "getToken",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "setToken",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "parseJson",
+          "params": [
+            "text"
+          ],
+          "returnType": "unknown",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "api",
+          "params": [
+            "path",
+            "options"
+          ],
+          "returnType": "Promise<T>",
+          "exported": true,
+          "lineCount": 53
+        },
+        {
+          "name": "queryString",
+          "params": [
+            "values"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "lossless-json",
+          "specifiers": [
+            "parse"
+          ]
+        }
+      ],
+      "exports": [
+        "getToken",
+        "setToken",
+        "ApiError",
+        "parseJson",
+        "api",
+        "queryString"
+      ],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/lib/money.ts": {
+      "filePath": "frontend/src/lib/money.ts",
+      "contentHash": "0b2db09c8746761f666f583c778b1ffaf7f3eda2d5fbbabd6540f508bd6b8baa",
+      "functions": [
+        {
+          "name": "dec",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "sameId",
+          "params": [
+            "a",
+            "b"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "validateMoney",
+          "params": [
+            "value"
+          ],
+          "returnType": "string | null",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "money",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "minimumBid",
+          "params": [
+            "a"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "date",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "localToUtc",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "localDateInput",
+          "params": [
+            "dateValue"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "decimal.js",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Auction",
+            "ID",
+            "Money"
+          ]
+        }
+      ],
+      "exports": [
+        "dec",
+        "sameId",
+        "validateMoney",
+        "money",
+        "minimumBid",
+        "date",
+        "localToUtc",
+        "localDateInput"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/lib/queries.ts": {
+      "filePath": "frontend/src/lib/queries.ts",
+      "contentHash": "7848f2d11d6b6c8aed47292fd8a52866a7def8d2a1130d3ce6b55c81c44e708e",
+      "functions": [
+        {
+          "name": "useApi",
+          "params": [
+            "path",
+            "enabled"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "useAction",
+          "params": [
+            "action",
+            "success",
+            "after"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useMutation",
+            "useQuery",
+            "useQueryClient"
+          ]
+        },
+        {
+          "source": "./api",
+          "specifiers": [
+            "api",
+            "ApiError"
+          ]
+        },
+        {
+          "source": "../context",
+          "specifiers": [
+            "useNotice"
+          ]
+        }
+      ],
+      "exports": [
+        "useApi",
+        "useAction"
+      ],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/main.tsx": {
+      "filePath": "frontend/src/main.tsx",
+      "contentHash": "0c424da99b7e0477d9bab2731d038a77c83a28fda997cbc031f45b47df88a712",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "ReactDOM"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "BrowserRouter"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClient",
+            "QueryClientProvider"
+          ]
+        },
+        {
+          "source": "./App",
+          "specifiers": [
+            "App",
+            "ErrorBoundary"
+          ]
+        },
+        {
+          "source": "./context",
+          "specifiers": [
+            "AuthProvider",
+            "NoticeProvider"
+          ]
+        },
+        {
+          "source": "./styles.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/ActivityPage.tsx": {
+      "filePath": "frontend/src/pages/ActivityPage.tsx",
+      "contentHash": "2032d58076af26882d253f1d9bb038a12a576c42abf54ced82148f570fcae97e",
+      "functions": [
+        {
+          "name": "ActivityPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 60
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "RefreshCw"
+          ]
+        },
+        {
+          "source": "../lib/queries",
+          "specifiers": [
+            "useApi"
+          ]
+        },
+        {
+          "source": "../lib/money",
+          "specifiers": [
+            "date",
+            "money"
+          ]
+        },
+        {
+          "source": "../components",
+          "specifiers": [
+            "Empty",
+            "ErrorBox",
+            "Heading",
+            "Loading",
+            "Pager",
+            "Status"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Bid",
+            "Page"
+          ]
+        }
+      ],
+      "exports": [
+        "ActivityPage"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/AdminPages.tsx": {
+      "filePath": "frontend/src/pages/AdminPages.tsx",
+      "contentHash": "09bed7ca02381f9ac9ed9cc975f2e100252c3a3c10e9dc2305d4ec59eb77e13c",
+      "functions": [
+        {
+          "name": "AdminLayout",
+          "params": [],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "AdminHome",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "AdminUsers",
+          "params": [],
+          "exported": true,
+          "lineCount": 72
+        },
+        {
+          "name": "AdminAuctions",
+          "params": [],
+          "exported": true,
+          "lineCount": 76
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "NavLink",
+            "Outlet",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../context",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../lib/api",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../lib/queries",
+          "specifiers": [
+            "useApi",
+            "useAction"
+          ]
+        },
+        {
+          "source": "../components",
+          "specifiers": [
+            "Heading",
+            "Loading",
+            "ErrorBox",
+            "Pager",
+            "Confirm",
+            "Empty",
+            "Status"
+          ]
+        },
+        {
+          "source": "../lib/money",
+          "specifiers": [
+            "sameId",
+            "money"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Profile",
+            "Auction",
+            "Page"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminLayout",
+        "AdminHome",
+        "AdminUsers",
+        "AdminAuctions"
+      ],
+      "totalLines": 190,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/AuctionPage.tsx": {
+      "filePath": "frontend/src/pages/AuctionPage.tsx",
+      "contentHash": "a869beb6af44d9f6b48b91925c027bee6c2f35c7df80db3fc1208e5b74158a6b",
+      "functions": [
+        {
+          "name": "AuctionPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 186
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState",
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useParams",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "RefreshCw"
+          ]
+        },
+        {
+          "source": "../context",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../lib/api",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../lib/queries",
+          "specifiers": [
+            "useApi",
+            "useAction"
+          ]
+        },
+        {
+          "source": "../lib/money",
+          "specifiers": [
+            "minimumBid",
+            "money",
+            "date",
+            "sameId",
+            "validateMoney",
+            "dec"
+          ]
+        },
+        {
+          "source": "../components",
+          "specifiers": [
+            "AuctionImage",
+            "Status",
+            "Field",
+            "Loading",
+            "ErrorBox",
+            "Heading",
+            "Pager",
+            "Empty"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Auction",
+            "Bid",
+            "Page"
+          ]
+        }
+      ],
+      "exports": [
+        "AuctionPage"
+      ],
+      "totalLines": 212,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/AuthPages.tsx": {
+      "filePath": "frontend/src/pages/AuthPages.tsx",
+      "contentHash": "58f0565807e76850c9d564006a5345df5947340c77b6b6ae35782bc860799813",
+      "functions": [
+        {
+          "name": "AuthPage",
+          "params": [
+            "{ register = false }"
+          ],
+          "exported": true,
+          "lineCount": 154
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowRight",
+            "Gavel"
+          ]
+        },
+        {
+          "source": "../lib/api",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../context",
+          "specifiers": [
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../components",
+          "specifiers": [
+            "Field",
+            "ErrorBox"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthPage"
+      ],
+      "totalLines": 161,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/ExplorePage.tsx": {
+      "filePath": "frontend/src/pages/ExplorePage.tsx",
+      "contentHash": "1687ee902db008237317473ba54242e81648dad42098b459c2c2c2242e0dfbfb",
+      "functions": [
+        {
+          "name": "ExplorePage",
+          "params": [
+            "{ home = false }"
+          ],
+          "exported": true,
+          "lineCount": 96
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "RefreshCw",
+            "Search"
+          ]
+        },
+        {
+          "source": "../components",
+          "specifiers": [
+            "AuctionCard",
+            "Heading",
+            "Loading",
+            "ErrorBox",
+            "Empty",
+            "Pager",
+            "labels"
+          ]
+        },
+        {
+          "source": "../lib/queries",
+          "specifiers": [
+            "useApi"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Auction",
+            "Page"
+          ]
+        }
+      ],
+      "exports": [
+        "ExplorePage"
+      ],
+      "totalLines": 111,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/pages/SellingPages.tsx": {
+      "filePath": "frontend/src/pages/SellingPages.tsx",
+      "contentHash": "1de51302b9981fc2ef81601965aab3a8bcb30c02c146b6cdc5577f68668ff7e1",
+      "functions": [
+        {
+          "name": "SellingPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 79
+        },
+        {
+          "name": "AuctionFormPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 142
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState",
+            "FormEvent"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../lib/queries",
+          "specifiers": [
+            "useApi",
+            "useAction"
+          ]
+        },
+        {
+          "source": "../lib/api",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../components",
+          "specifiers": [
+            "Heading",
+            "Field",
+            "ErrorBox",
+            "Loading",
+            "Empty",
+            "Pager",
+            "Status",
+            "Confirm"
+          ]
+        },
+        {
+          "source": "../lib/money",
+          "specifiers": [
+            "money",
+            "date",
+            "validateMoney",
+            "localDateInput",
+            "localToUtc"
+          ]
+        },
+        {
+          "source": "../types",
+          "specifiers": [
+            "Auction",
+            "Page"
+          ]
+        }
+      ],
+      "exports": [
+        "SellingPage",
+        "AuctionFormPage"
+      ],
+      "totalLines": 244,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/src/styles.css": {
+      "filePath": "frontend/src/styles.css",
+      "contentHash": "001be263e8488f2f29938f8a0cf566ee2af08267458dc5aa44ea9d135c6dffd2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 706,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/src/types.ts": {
+      "filePath": "frontend/src/types.ts",
+      "contentHash": "e66a151a69dcf133b23cb2eb777431b0cb16dc97776a6a7cc9ef7ae611a8ab73",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/tests/api.test.ts": {
+      "filePath": "frontend/tests/api.test.ts",
+      "contentHash": "138cf1534ca012b468bb478de82440d13100a40f9062a420dcea268bf9662e2b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "../src/lib/api",
+          "specifiers": [
+            "api",
+            "ApiError",
+            "queryString",
+            "setToken"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 113,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/tests/auth.test.tsx": {
+      "filePath": "frontend/tests/auth.test.tsx",
+      "contentHash": "6201f9cefc12777ed694be2838e5c4a24caa7008b8b2876759aaac768f0e7bf6",
+      "functions": [
+        {
+          "name": "wrap",
+          "params": [
+            "children",
+            "initial"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "LoginTarget",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "Probe",
+          "params": [],
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "cleanup",
+            "render",
+            "screen",
+            "waitFor"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "MemoryRouter",
+            "Route",
+            "Routes",
+            "useLocation"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClient",
+            "QueryClientProvider"
+          ]
+        },
+        {
+          "source": "../src/context",
+          "specifiers": [
+            "AuthProvider",
+            "NoticeProvider",
+            "useAuth"
+          ]
+        },
+        {
+          "source": "../src/components",
+          "specifiers": [
+            "Guard"
+          ]
+        },
+        {
+          "source": "../src/lib/api",
+          "specifiers": [
+            "getToken",
+            "setToken"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 165,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/tests/money.test.ts": {
+      "filePath": "frontend/tests/money.test.ts",
+      "contentHash": "68db56ee0f939e62072e3d19c5002c1dd4001c860b1e8ec18c488c7645eb82c5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/lib/money",
+          "specifiers": [
+            "date",
+            "dec",
+            "localToUtc",
+            "minimumBid",
+            "money",
+            "sameId",
+            "validateMoney"
+          ]
+        },
+        {
+          "source": "../src/lib/api",
+          "specifiers": [
+            "parseJson"
+          ]
+        },
+        {
+          "source": "../src/types",
+          "specifiers": [
+            "Auction"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/tsconfig.json": {
+      "filePath": "frontend/tsconfig.json",
+      "contentHash": "4033bc2c8245007254d02c02b19fa9ff90eb1fbb8c1fca5becd23334240035d3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "frontend/vite.config.ts": {
+      "filePath": "frontend/vite.config.ts",
+      "contentHash": "91ec131860024cfae099198754ab7c6b826aaefd0c64aab7b0741d0a599ee53b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig",
+            "loadEnv",
+            "ProxyOptions"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "frontend/vitest.config.ts": {
+      "filePath": "frontend/vitest.config.ts",
+      "contentHash": "5b7da80c505bea016a7942f9e4c915df8420905887560c2a6907d1f1649a5ba9",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest/config",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "notebooks/KTPM_CPU_Benchmark.ipynb": {
+      "filePath": "notebooks/KTPM_CPU_Benchmark.ipynb",
+      "contentHash": "a7816a46e931fd9686af72ebcace44dbcbe0d49bd9c4cc376c43ff84164683e3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 344,
+      "hasStructuralAnalysis": false
+    },
+    "reports/kaggle-p1-60e076a7/BAO_CAO_PHA1.md": {
+      "filePath": "reports/kaggle-p1-60e076a7/BAO_CAO_PHA1.md",
+      "contentHash": "38bdd992ccf69719cdec1fee339f5614dc1f597e8417d8a8e21454c4c56e0fad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 154,
+      "hasStructuralAnalysis": false
+    },
+    "reports/kaggle-p1-60e076a7/summary.json": {
+      "filePath": "reports/kaggle-p1-60e076a7/summary.json",
+      "contentHash": "1a280bfe5affef86bf1b5d7c9e2463a644108eccc0a9fc44ebadaec96a4d44fd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5075,
+      "hasStructuralAnalysis": false
+    },
+    "reports/kaggle-p1-60e076a7/validation.json": {
+      "filePath": "reports/kaggle-p1-60e076a7/validation.json",
+      "contentHash": "8b583d8dbd22e18b789c78fdfa28cb4442257af75f6e7eb2b3398cbb267e3a6a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/benchmark.py": {
+      "filePath": "scripts/benchmark.py",
+      "contentHash": "9a062a9ac820f2dd262f3135bf6e7ce14fb46e2c11840c14313a48eb2d324c1b",
+      "functions": [
+        {
+          "name": "percentile",
+          "params": [
+            "values",
+            "fraction"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "latency_summary",
+          "params": [
+            "values"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "api",
+          "params": [
+            "base",
+            "path",
+            "method",
+            "body",
+            "token",
+            "timeout"
+          ],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [
+        {
+          "name": "ResourceMeter",
+          "methods": [
+            "__init__",
+            "sample",
+            "start",
+            "finish"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 63
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "statistics",
+          "specifiers": [
+            "statistics"
+          ]
+        },
+        {
+          "source": "threading",
+          "specifiers": [
+            "threading"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "urllib.error",
+          "specifiers": [
+            "urllib.error"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urllib.request"
+          ]
+        }
+      ],
+      "exports": [
+        "percentile",
+        "latency_summary",
+        "ResourceMeter",
+        "api"
+      ],
+      "totalLines": 95,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/benchmark_config.json": {
+      "filePath": "scripts/benchmark_config.json",
+      "contentHash": "a53c4470491ca15e9bfbdf497d9f81d3de4c8b7930fbd8ee49daec08d3b40404",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/benchmark_suite.py": {
+      "filePath": "scripts/benchmark_suite.py",
+      "contentHash": "63cca6226b1ea5f885d1e56a079bfd164775601f6abc2715c76b6714d766f7fd",
+      "functions": [
+        {
+          "name": "utc",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "instant",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "digest",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "harness_hash",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "specifications",
+          "params": [
+            "config",
+            "profile"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "parallel",
+          "params": [
+            "function",
+            "items",
+            "workers"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "auction_body",
+          "params": [
+            "name",
+            "start",
+            "end"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "prepare",
+          "params": [
+            "client",
+            "case",
+            "require_empty"
+          ],
+          "exported": true,
+          "lineCount": 54
+        },
+        {
+          "name": "operation",
+          "params": [
+            "case",
+            "index"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "request_job",
+          "params": [
+            "client",
+            "case",
+            "fixture",
+            "index",
+            "warmup"
+          ],
+          "exported": true,
+          "lineCount": 77
+        },
+        {
+          "name": "summarize",
+          "params": [
+            "samples",
+            "elapsed"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "load",
+          "params": [
+            "client",
+            "case",
+            "fixture",
+            "concurrency",
+            "count",
+            "duration",
+            "offset",
+            "warmup"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "history",
+          "params": [
+            "client",
+            "auction_id"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "snapshot",
+          "params": [
+            "client",
+            "fixture"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "audit",
+          "params": [
+            "client",
+            "fixture",
+            "samples",
+            "before"
+          ],
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "scheduler",
+          "params": [
+            "client",
+            "case",
+            "fixture"
+          ],
+          "exported": true,
+          "lineCount": 60
+        },
+        {
+          "name": "run_case",
+          "params": [
+            "base",
+            "case",
+            "output",
+            "phase",
+            "server_pids",
+            "database_pids",
+            "require_empty",
+            "experiment"
+          ],
+          "exported": true,
+          "lineCount": 75
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [
+        {
+          "name": "Client",
+          "methods": [
+            "__init__",
+            "call",
+            "require"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "concurrent.futures",
+          "specifiers": [
+            "concurrent.futures"
+          ]
+        },
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "random",
+          "specifiers": [
+            "random"
+          ]
+        },
+        {
+          "source": "threading",
+          "specifiers": [
+            "threading"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "urllib.error",
+          "specifiers": [
+            "urllib.error"
+          ]
+        },
+        {
+          "source": "urllib.request",
+          "specifiers": [
+            "urllib.request"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "Counter"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timedelta",
+            "timezone"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "benchmark",
+          "specifiers": [
+            "common"
+          ]
+        }
+      ],
+      "exports": [
+        "utc",
+        "instant",
+        "digest",
+        "harness_hash",
+        "specifications",
+        "Client",
+        "parallel",
+        "auction_body",
+        "prepare",
+        "operation",
+        "request_job",
+        "summarize",
+        "load",
+        "history",
+        "snapshot",
+        "audit",
+        "scheduler",
+        "run_case",
+        "main"
+      ],
+      "totalLines": 536,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/compare_benchmarks.py": {
+      "filePath": "scripts/compare_benchmarks.py",
+      "contentHash": "a9d8abf2b68aa213f795d75b34b4aea79255443953e6bfd7a15ea1d7182eaebd",
+      "functions": [
+        {
+          "name": "flatten",
+          "params": [
+            "report"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "improvement",
+          "params": [
+            "before",
+            "after",
+            "higher"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "compare",
+          "params": [
+            "p1",
+            "p2"
+          ],
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "read_reports",
+          "params": [
+            "root"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "write_comparison",
+          "params": [
+            "p1",
+            "p2",
+            "output"
+          ],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "csv",
+          "specifiers": [
+            "csv"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "statistics",
+          "specifiers": [
+            "statistics"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "flatten",
+        "improvement",
+        "compare",
+        "read_reports",
+        "write_comparison"
+      ],
+      "totalLines": 134,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/demo.ps1": {
+      "filePath": "scripts/demo.ps1",
+      "contentHash": "bdb3ba4908b47ac2bf23bc3e793a21baba50899c183271e4d7721c7163603e95",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/export-kaggle.ps1": {
+      "filePath": "scripts/export-kaggle.ps1",
+      "contentHash": "a67cb8a9620869ca26b92a45505d0d6221c7ae2ee70667246f05648f958bcb42",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/export-source.ps1": {
+      "filePath": "scripts/export-source.ps1",
+      "contentHash": "db2f9bac280173c264a4eb5edf5aa99530924a94f23a329ac136297a1330d44c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/start-portable.ps1": {
+      "filePath": "scripts/start-portable.ps1",
+      "contentHash": "94e5757bb2feeb67bbcd3621e25d5c3ab96fdff91ceb58b5907ac0c56750b17f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/test.ps1": {
+      "filePath": "scripts/test.ps1",
+      "contentHash": "b794cdd0d66f334b8e96075a2edfd6415d1a44fc0ee1db059a33dacffa4f01db",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/test_benchmark.py": {
+      "filePath": "scripts/test_benchmark.py",
+      "contentHash": "e9513f8fac894a6c319ec8939b3bd4a4a37b7b3536de9eada0d07c54dbc2b51d",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BenchmarkTest",
+          "methods": [
+            "test_percentile_uses_nearest_rank",
+            "test_missing_success_latency_is_unknown",
+            "test_missing_process_metrics_are_unknown",
+            "test_error_classification_and_no_tokens_in_results"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "unittest",
+          "specifiers": [
+            "unittest"
+          ]
+        },
+        {
+          "source": "decimal",
+          "specifiers": [
+            "Decimal"
+          ]
+        },
+        {
+          "source": "benchmark",
+          "specifiers": [
+            "benchmark"
+          ]
+        },
+        {
+          "source": "benchmark_suite",
+          "specifiers": [
+            "suite"
+          ]
+        }
+      ],
+      "exports": [
+        "BenchmarkTest"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/test_benchmark_suite.py": {
+      "filePath": "scripts/test_benchmark_suite.py",
+      "contentHash": "6cf8d19b068c1e014b1fd54c438853160b38f4a895e853c3481acb2068f898bd",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ProtocolTests",
+          "methods": [
+            "test_complete_matrix",
+            "test_workload_is_repeatable",
+            "test_conflict_never_counts_as_success",
+            "test_wrong_winner_and_acknowledged_bid_are_detected",
+            "test_timeout_write_is_indeterminate",
+            "test_delete_audit_reads_removed_ids"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 55
+        },
+        {
+          "name": "ComparisonTests",
+          "methods": [
+            "pair",
+            "test_improvement_sign_and_zero_baseline",
+            "test_failures_and_smoke_block_claims",
+            "test_protocol_environment_freshness_and_missing_trials_rejected",
+            "test_all_repeats_required",
+            "test_notebook_cells_parse_without_running_kaggle"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 48
+        },
+        {
+          "name": "KaggleInputTests",
+          "methods": [
+            "setUpClass",
+            "fixture",
+            "test_auto_detect_extracted_dataset_and_copy",
+            "test_zip_and_extracted_source_have_same_hash",
+            "test_two_extracted_phases_require_explicit_paths",
+            "test_duplicate_archives_rejected",
+            "test_zip_traversal_rejected_before_extract"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 69
+        }
+      ],
+      "imports": [
+        {
+          "source": "copy",
+          "specifiers": [
+            "copy"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "unittest",
+          "specifiers": [
+            "unittest"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "unittest.mock",
+          "specifiers": [
+            "patch"
+          ]
+        },
+        {
+          "source": "benchmark_suite",
+          "specifiers": [
+            "suite"
+          ]
+        },
+        {
+          "source": "compare_benchmarks",
+          "specifiers": [
+            "comparison"
+          ]
+        }
+      ],
+      "exports": [
+        "ProtocolTests",
+        "ComparisonTests",
+        "KaggleInputTests"
+      ],
+      "totalLines": 189,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

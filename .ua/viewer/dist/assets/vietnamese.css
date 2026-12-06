@@ -1,0 +1,28 @@
+@charset "UTF-8";
+
+/* Use one local font with complete Vietnamese glyph coverage. */
+html[lang="vi"] {
+  --font-sans: "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-serif: "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-heading: "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+}
+
+html[lang="vi"] body {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+html[lang="vi"] .font-heading {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+/* Truncated/clamped boxes still need room above and below stacked accents. */
+html[lang="vi"] .truncate,
+html[lang="vi"] [class*="line-clamp-"] {
+  line-height: 1.55;
+  padding-block: 0.125em;
+}

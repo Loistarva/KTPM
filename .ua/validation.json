@@ -1,0 +1,51 @@
+{
+  "issues": [],
+  "warnings": [
+    "Orphan node: file:scripts/export-source.ps1",
+    "Orphan node: config:frontend/.prettierignore"
+  ],
+  "stats": {
+    "totalNodes": 532,
+    "totalEdges": 1593,
+    "totalLayers": 10,
+    "tourSteps": 14,
+    "analyzedFiles": 154,
+    "coveredFiles": 154,
+    "nodeTypes": {
+      "file": 114,
+      "class": 84,
+      "function": 286,
+      "config": 21,
+      "service": 8,
+      "table": 6,
+      "document": 13
+    },
+    "edgeTypes": {
+      "contains": 655,
+      "exports": 344,
+      "imports": 155,
+      "calls": 121,
+      "depends_on": 75,
+      "implements": 8,
+      "configures": 52,
+      "inherits": 10,
+      "tested_by": 54,
+      "deploys": 7,
+      "migrates": 6,
+      "defines_schema": 3,
+      "related": 8,
+      "documents": 92,
+      "triggers": 1,
+      "routes": 2
+    },
+    "fileCategories": {
+      "infra": 5,
+      "config": 14,
+      "code": 112,
+      "docs": 13,
+      "script": 6,
+      "data": 2,
+      "markup": 2
+    }
+  }
+}
